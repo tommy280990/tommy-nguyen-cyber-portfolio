@@ -258,6 +258,257 @@
       transmission volume do not independently prove attacker
       identity, unauthorised access or data exfiltration.
     </div>
+
+<!-- EVIDENCE ANALYSIS -->
+<h3>Evidence Analysis</h3>
+
+<div class="grid">
+
+  <div class="card">
+    <h3>01. Antivirus Evidence</h3>
+    <p><strong>Observation:</strong> CAM-PC-01 recorded a Critical detection involving
+    <code>Adobe-License-Key-Cracker.exe</code> under the Administrator Downloads folder.</p>
+    <p><strong>Additional finding:</strong> The antivirus record indicated that quarantine failed.</p>
+    <p><strong>Interpretation:</strong> The endpoint requires further examination because the suspicious file may not have been successfully contained.</p>
+    <p class="muted"><strong>Evidence gap:</strong> File execution, hash value and subsequent process activity have not yet been verified.</p>
+  </div>
+
+  <div class="card">
+    <h3>02. Router Evidence</h3>
+    <p><strong>Observation:</strong> Repeated external authentication failures involving <code>142.250.74.206</code> were recorded, including attempts using accounts such as <code>root</code> and <code>CAMAdmin</code>.</p>
+    <p>Subsequent successful CAMAdmin connection events were also present in the router records.</p>
+    <p><strong>Interpretation:</strong> This sequence warrants investigation into possible unauthorised router access.</p>
+    <p class="muted"><strong>Evidence gap:</strong> The authenticated session, source attribution and actions performed after login require validation.</p>
+  </div>
+
+  <div class="card">
+    <h3>03. Firewall Evidence</h3>
+    <p><strong>Observation:</strong> Firewall records showed inbound connections involving <code>142.250.74.206</code>. Some HTTPS connections were allowed, while attempts involving other ports were dropped.</p>
+    <p><strong>Interpretation:</strong> The connection activity should be reviewed alongside router authentication events.</p>
+    <p class="muted"><strong>Evidence gap:</strong> An allowed connection does not establish malicious activity. Destination, session details and application context are required.</p>
+  </div>
+
+  <div class="card">
+    <h3>04. Network Traffic Evidence</h3>
+    <p><strong>Observation:</strong> Network traffic records showed substantial Tx/Rx volumes associated with <code>142.250.74.206</code>.</p>
+    <p><strong>Interpretation:</strong> The recorded traffic volume warrants further investigation to determine whether it represents normal communication or unusual data movement.</p>
+    <p class="muted"><strong>Evidence gap:</strong> Traffic direction, time window, internal source device and destination context must be confirmed before assessing possible data exfiltration.</p>
+  </div>
+
+  <div class="card">
+    <h3>05. File Server Evidence</h3>
+    <p><strong>Observation:</strong> File server records included a successful login, activity initially flagged as potentially unusual, and a subsequent logout.</p>
+    <p><strong>Interpretation:</strong> The account activity should be reviewed to determine whether access was authorised and whether sensitive files were accessed.</p>
+    <p class="muted"><strong>Evidence gap:</strong> Account ownership, accessed file details and session activity require further verification.</p>
+  </div>
+
+</div>
+
+<!-- CROSS-SOURCE CORRELATION -->
+<h3>Cross-Source Event Correlation</h3>
+
+<div class="panel">
+  <p>
+    The investigation compared events across antivirus, firewall,
+    router, file server and network traffic records to identify
+    potential relationships.
+  </p>
+
+  <div class="event">
+    <strong>External Connection and Authentication Activity</strong>
+    <p>
+      Firewall records and router logs both referenced
+      <code>142.250.74.206</code>. The router records also contained
+      repeated authentication failures followed by successful
+      connection events.
+    </p>
+    <p class="muted">
+      Assessment: These records provide a reason to investigate
+      the external connection further. They do not independently
+      establish that the connection was malicious.
+    </p>
+  </div>
+
+  <div class="event">
+    <strong>Network Traffic Correlation</strong>
+    <p>
+      Substantial traffic volumes were associated with the same
+      external IP address. These records should be correlated
+      with firewall sessions and internal device activity.
+    </p>
+    <p class="muted">
+      Assessment: The available volume figures alone cannot
+      confirm data exfiltration.
+    </p>
+  </div>
+
+  <div class="event">
+    <strong>Endpoint and File Activity</strong>
+    <p>
+      The Critical antivirus detection on CAM-PC-01 and the later
+      README.TXT file event represent separate indicators that
+      require examination of endpoint and file-system records.
+    </p>
+    <p class="muted">
+      Assessment: A direct causal relationship between these
+      events has not been established.
+    </p>
+  </div>
+
+  <div class="notice">
+    <strong>Correlation limitation:</strong>
+    Events appearing in different log sources must be matched
+    using reliable timestamps, device identifiers, account
+    information and session details. Similar IP addresses or
+    event descriptions alone do not prove a common incident.
+  </div>
+</div>
+
+<!-- INDICATORS REQUIRING VALIDATION -->
+<h3>Indicators Requiring Validation</h3>
+
+<div class="panel">
+  <ul>
+    <li>
+      <strong>Suspicious executable:</strong>
+      <code>Adobe-License-Key-Cracker.exe</code>
+      — Critical antivirus detection with quarantine failure.
+    </li>
+    <li>
+      <strong>External IP address:</strong>
+      <code>142.250.74.206</code>
+      — Appeared in firewall, router and network traffic records.
+    </li>
+    <li>
+      <strong>Authentication activity:</strong>
+      Repeated failed login attempts followed by successful
+      router connection events.
+    </li>
+    <li>
+      <strong>File activity:</strong>
+      <code>README.TXT</code> recorded at
+      <code>%USER%/Desktop/Readme.txt</code>.
+    </li>
+    <li>
+      <strong>Network activity:</strong>
+      Substantial recorded Tx/Rx traffic requiring validation
+      of direction, destination and time period.
+    </li>
+  </ul>
+
+  <p class="muted">
+    These are investigation indicators, not confirmed Indicators
+    of Compromise (IoCs). Each requires additional validation
+    before being treated as evidence of compromise.
+  </p>
+</div>
+
+<!-- INVESTIGATION FINDINGS -->
+<h3>Investigation Findings</h3>
+
+<div class="grid">
+
+  <div class="card">
+    <h3>Confirmed Observations</h3>
+    <ul>
+      <li>A Critical antivirus detection was recorded on CAM-PC-01.</li>
+      <li>The antivirus record indicated quarantine failure.</li>
+      <li>Router logs contained repeated authentication failures and subsequent successful connection events.</li>
+      <li>Firewall and network traffic records referenced the external IP address.</li>
+      <li>A README.TXT file event was recorded in the Windows event data.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Potential Security Concerns</h3>
+    <ul>
+      <li>Possible exposure of an endpoint to a suspicious executable.</li>
+      <li>Potential unauthorised router authentication.</li>
+      <li>Unusual file server account activity requiring review.</li>
+      <li>Network traffic requiring investigation for abnormal data movement.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Unverified Hypotheses</h3>
+    <ul>
+      <li>Whether the suspicious executable was successfully executed.</li>
+      <li>Whether the router connection was unauthorised.</li>
+      <li>Whether files were encrypted by ransomware.</li>
+      <li>Whether sensitive information was accessed or transferred externally.</li>
+      <li>Whether the observed events originated from one connected incident.</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- RECOMMENDED RESPONSE ACTIONS -->
+<h3>Recommended Investigation and Response Actions</h3>
+
+<div class="panel">
+  <ol>
+    <li>
+      <strong>Preserve evidence:</strong>
+      Retain relevant antivirus, firewall, router, file server
+      and network traffic logs for further examination.
+    </li>
+    <li>
+      <strong>Examine the affected endpoint:</strong>
+      Verify the suspicious executable's file hash, execution
+      history, process activity and quarantine status.
+    </li>
+    <li>
+      <strong>Review authentication sessions:</strong>
+      Validate router account ownership, login source,
+      session details and configuration changes.
+    </li>
+    <li>
+      <strong>Investigate file server activity:</strong>
+      Identify the account involved, accessed files and
+      any unusual file modifications.
+    </li>
+    <li>
+      <strong>Validate network traffic:</strong>
+      Identify internal devices, traffic direction,
+      destinations, protocols and relevant time windows.
+    </li>
+    <li>
+      <strong>Check for ransomware impact:</strong>
+      Examine file integrity, file-system changes,
+      recovery-related events and the contents and metadata
+      of the README.TXT file.
+    </li>
+  </ol>
+
+  <div class="notice">
+    <strong>Response principle:</strong>
+    If active compromise is confirmed in a live environment,
+    follow the organisation's incident response procedure,
+    including appropriate containment and evidence preservation.
+  </div>
+</div>
+
+<div class="panel">
+  <h3>Preliminary Assessment</h3>
+  <p>
+    The reviewed records contain several security indicators
+    that warrant further investigation, particularly the
+    Critical antivirus detection with quarantine failure and
+    the router authentication activity.
+  </p>
+  <p>
+    However, the available evidence is insufficient to confirm
+    ransomware execution, successful system compromise,
+    data exfiltration or a definitive relationship between
+    all observed events.
+  </p>
+  <p class="muted">
+    This assessment represents a preliminary analysis of a
+    simulated academic investigation and is subject to
+    validation against the original datasets.
+  </p>
+</div>
+
   </section>
 
   <section id="database">
