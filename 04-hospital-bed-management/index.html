@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Bed Management System | Portfolio</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1120;
+  color: #e5e7eb;
+  line-height: 1.7;
+}
+header {
+  background: #111c32;
+  padding: 55px 20px;
+  text-align: center;
+  border-bottom: 1px solid #263650;
+}
+header h1 { color: #fff; margin: 0 0 12px; }
+header p { color: #9caec5; margin: 5px; }
+.container { max-width: 1000px; margin: auto; padding: 30px 20px; }
+section {
+  background: #111c32;
+  border: 1px solid #263650;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 22px;
+}
+h2 { color: #60a5fa; margin-top: 0; }
+h3 { color: #bfdbfe; }
+p, li { color: #cbd5e1; }
+.tag {
+  display: inline-block;
+  background: #1e3a5f;
+  color: #93c5fd;
+  padding: 5px 12px;
+  border-radius: 20px;
+  margin: 4px;
+  font-size: 13px;
+}
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+.flow-item {
+  background: #1e3a5f;
+  border: 1px solid #3b82f6;
+  border-radius: 8px;
+  padding: 12px 15px;
+  text-align: center;
+  color: #dbeafe;
+  min-width: 130px;
+}
+.arrow { color: #60a5fa; font-size: 22px; }
+.status {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+.status div {
+  background: #172842;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid #314766;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #718096;
+  font-size: 13px;
+}
+a { color: #60a5fa; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Hospital Bed Management System</h1>
+  <p>Academic Group Project</p>
+  <p>Business Analysis &amp; System Design</p>
+  <div style="margin-top:18px">
+    <span class="tag">Business Analysis</span>
+    <span class="tag">Requirements Analysis</span>
+    <span class="tag">System Design</span>
+    <span class="tag">Workflow Modelling</span>
+  </div>
+</header>
+
+<main class="container">
+
+<section>
+  <h2>01. Project Overview</h2>
+  <p>
+    This academic group project focuses on analysing and designing
+    a Hospital Bed Management System to support hospital staff in
+    managing patient admissions, bed allocation, patient transfers
+    and discharges.
+  </p>
+  <p>
+    The proposed system aims to improve bed availability visibility,
+    streamline hospital workflows and reduce manual coordination
+    between hospital departments.
+  </p>
+</section>
+
+<section>
+  <h2>02. Business Problem</h2>
+  <p>
+    Hospital bed management involves coordinating patient movements
+    and bed availability across different wards. Manual processes
+    can make it difficult to maintain accurate bed status information
+    and coordinate admissions and transfers efficiently.
+  </p>
+  <h3>Key Business Challenges</h3>
+  <ul>
+    <li>Limited visibility of available hospital beds.</li>
+    <li>Manual coordination of patient admissions and transfers.</li>
+    <li>Risk of duplicate bed allocation.</li>
+    <li>Difficulty tracking bed availability and maintenance status.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>03. Project Objectives</h2>
+  <ul>
+    <li>Improve hospital bed allocation processes.</li>
+    <li>Support efficient patient admission and discharge workflows.</li>
+    <li>Provide clearer visibility of available and occupied beds.</li>
+    <li>Reduce manual coordination between hospital departments.</li>
+    <li>Support more organised patient transfer processes.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>04. System Scope &amp; Functional Areas</h2>
+  <h3>Patient Admission and Discharge</h3>
+  <p>Support the process of admitting patients and recording their discharge.</p>
+  <h3>Bed Allocation</h3>
+  <p>Identify suitable available beds and support the allocation process.</p>
+  <h3>Patient Transfer</h3>
+  <p>Support patient movement between hospital rooms or wards while maintaining bed availability records.</p>
+  <h3>Bed Availability Tracking</h3>
+  <p>Provide an overview of bed statuses to support hospital staff coordination.</p>
+</section>
+
+<section>
+  <h2>05. Proposed Hospital Workflow</h2>
+  <p>
+    The following is a simplified conceptual workflow illustrating
+    how patient admission and bed allocation could operate.
+  </p>
+  <div class="flow">
+    <div class="flow-item">Patient Admission</div>
+    <span class="arrow">→</span>
+    <div class="flow-item">Check Bed Availability</div>
+    <span class="arrow">→</span>
+    <div class="flow-item">Allocate Bed</div>
+  </div>
+  <div class="flow">
+    <div class="flow-item">Patient Occupies Bed</div>
+    <span class="arrow">→</span>
+    <div class="flow-item">Discharge / Transfer</div>
+    <span class="arrow">→</span>
+    <div class="flow-item">Update Bed Status</div>
+  </div>
+  <p>
+    This workflow is a conceptual representation for the proposed
+    system, rather than a verified implementation.
+  </p>
+</section>
+
+<section>
+  <h2>06. Proposed Bed Status Management</h2>
+  <p>
+    The system design considers the following bed status categories:
+  </p>
+  <div class="status">
+    <div><strong>Available</strong><br>Ready for allocation</div>
+    <div><strong>Occupied</strong><br>Currently assigned to a patient</div>
+    <div><strong>Reserved</strong><br>Set aside for an upcoming admission</div>
+    <div><strong>Under Maintenance</strong><br>Unavailable for patient allocation</div>
+  </div>
+</section>
+
+<section>
+  <h2>07. Business Rules &amp; Requirements</h2>
+  <ul>
+    <li>Only available beds should be considered for new allocation.</li>
+    <li>A bed should not be assigned to multiple patients at the same time.</li>
+    <li>Bed status should be updated following admission, transfer or discharge.</li>
+    <li>Beds under maintenance should not be available for allocation.</li>
+    <li>Patient transfers should account for both the current and destination bed.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>08. Business Analysis Activities</h2>
+  <ul>
+    <li>Identified key system requirements and business needs.</li>
+    <li>Analysed patient admission and discharge workflows.</li>
+    <li>Examined bed allocation and patient transfer processes.</li>
+    <li>Considered business rules for room and bed availability.</li>
+    <li>Identified opportunities to improve workflow efficiency.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>09. Expected Benefits</h2>
+  <ul>
+    <li>Improved visibility of hospital bed availability.</li>
+    <li>More structured patient admission and transfer workflows.</li>
+    <li>Reduced risk of duplicate bed allocation.</li>
+    <li>Better coordination between hospital departments.</li>
+    <li>More organised bed status management.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>10. Skills Demonstrated</h2>
+  <div>
+    <span class="tag">Business Analysis</span>
+    <span class="tag">Requirements Analysis</span>
+    <span class="tag">Business Process Modelling</span>
+    <span class="tag">System Design</span>
+    <span class="tag">Workflow Analysis</span>
+    <span class="tag">Problem Solving</span>
+    <span class="tag">Team Collaboration</span>
+  </div>
+</section>
+
+<section>
+  <h2>11. Project Conclusion</h2>
+  <p>
+    This academic project demonstrates an understanding of business
+    requirements analysis and system design in a hospital environment.
+    It explores how structured workflows and bed status management
+    can support more efficient patient admission, allocation,
+    transfer and discharge processes.
+  </p>
+  <p>
+    The proposed system is a conceptual design and is not presented
+    as a deployed hospital application.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  Hospital Bed Management System | Academic Group Project
+</footer>
+
+</body>
+</html>
