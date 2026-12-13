@@ -1,5 +1,3 @@
-# tommy-nguyen-cyber-portfolio
-Cybersecurity projects, technical labs and practical investigations by Tommy Nguyen.
 Hi, I'm Tommy Nguyen 👋
 Aspiring Cybersecurity Analyst | Computer Science Graduate
 
