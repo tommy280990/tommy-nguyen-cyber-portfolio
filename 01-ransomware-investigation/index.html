@@ -833,46 +833,291 @@ VALUES
 </section>
 
 
-  <section id="network">
-    <span class="number">MODULE 03</span>
-    <h2>Network Log Analysis</h2>
-    <p class="muted">
-      Reviewing firewall, router and network traffic records as part
-      of the integrated security investigation.
-    </p>
 
+<section id="network">
+  <span class="number">MODULE 03</span>
+  <h2>Network Security Investigation</h2>
+  <p class="muted">
+    Reviewing firewall, router and network traffic records
+    to identify unusual connection activity and assess
+    potential network security concerns.
+  </p>
+
+  <div class="panel">
+    <h3>Project Overview</h3>
+    <p>
+      This module examines network-related evidence from
+      firewall logs, router authentication records and
+      network traffic data as part of an integrated
+      cybersecurity investigation.
+    </p>
+    <p class="muted">
+      The investigation focuses on external connection
+      activity, repeated authentication failures,
+      successful connection events and recorded traffic volume.
+    </p>
+  </div>
+
+  <h3>01. Firewall Log Analysis</h3>
+  <div class="panel">
+    <h3>External Connection Review</h3>
+    <p>
+      Firewall records included an external connection
+      involving IP address <code>142.250.74.206</code>
+      on 13 August 2024.
+    </p>
+    <ul>
+      <li>An inbound HTTPS connection on port 443 was recorded as Allowed.</li>
+      <li>Other connection attempts involving different ports were recorded as Dropped.</li>
+      <li>The records demonstrate that firewall rules processed connection attempts differently.</li>
+    </ul>
+    <div class="notice">
+      <strong>Analytical consideration:</strong>
+      An Allowed HTTPS connection does not automatically
+      indicate malicious activity. The destination, source,
+      application context and connection purpose require
+      further validation.
+    </div>
+  </div>
+
+  <h3>02. Router Log Analysis</h3>
+  <div class="panel">
+    <h3>Authentication Activity</h3>
+    <p>
+      Router logs from an EdgeRouter-8-Port device
+      recorded repeated failed authentication attempts
+      involving the external IP address
+      <code>142.250.74.206</code>.
+    </p>
+    <ul>
+      <li>Multiple failed authentication events were recorded.</li>
+      <li>The usernames included <code>root</code> and <code>CAMAdmin</code>.</li>
+      <li>Subsequent successful connection events involving <code>CAMAdmin</code> were also recorded.</li>
+    </ul>
+    <div class="notice">
+      <strong>Security concern:</strong>
+      Repeated authentication failures followed by a
+      successful connection warrant further investigation.
+      However, the available records alone do not establish
+      whether the successful connection was authorised
+      or resulted from compromised credentials.
+    </div>
+  </div>
+
+  <h3>03. Network Traffic Analysis</h3>
+  <div class="panel">
+    <h3>Recorded Traffic Volume</h3>
+    <p>
+      Network traffic records showed a transmission
+      volume of <code>37,688,064,000 bytes</code>
+      associated with <code>142.250.74.206</code>.
+    </p>
     <div class="grid">
       <div class="card">
-        <h3>Firewall Log Review</h3>
-        <p>
-          Examined a reported external connection involving
-          <code>142.250.74.206</code> on 13 August 2024.
+        <h3>Recorded Volume</h3>
+        <p style="font-size:1.4rem;font-weight:bold;">
+          37,688,064,000
         </p>
+        <p class="muted">Bytes recorded in the network data.</p>
       </div>
       <div class="card">
-        <h3>Router Log Review</h3>
-        <p>
-          Reviewed repeated failed login attempts and a subsequent
-          successful connection event on an EdgeRouter-8-Port device.
+        <h3>Associated IP</h3>
+        <p style="font-size:1.2rem;font-weight:bold;">
+          142.250.74.206
         </p>
-      </div>
-      <div class="card">
-        <h3>Network Traffic Review</h3>
-        <p>
-          Reviewed a recorded transmission volume of
-          <code>37,688,064,000 bytes</code> associated with
-          <code>142.250.74.206</code>.
-        </p>
+        <p class="muted">External IP address identified in the records.</p>
       </div>
     </div>
-
+    <p>
+      The recorded volume warrants additional review
+      to establish whether the traffic was expected and
+      consistent with normal network operations.
+    </p>
     <div class="notice">
-      <strong>Analysis limitation:</strong>
-      The original traffic direction, destination, protocol and
-      event context must be checked before drawing conclusions
-      about the purpose of the connection or possible data transfer.
+      <strong>Important limitation:</strong>
+      High traffic volume alone does not prove data
+      exfiltration or malicious activity. Traffic direction,
+      duration, destination ownership and application
+      context must be examined before reaching a conclusion.
     </div>
-  </section>
+  </div>
+
+  <h3>04. Cross-Source Event Correlation</h3>
+  <div class="panel">
+    <p>
+      The firewall, router and network traffic records
+      were reviewed together to identify potential
+      relationships between the recorded events.
+    </p>
+    <div class="grid">
+      <div class="card">
+        <h3>Firewall Evidence</h3>
+        <p>
+          Allowed and dropped external connection attempts
+          involving the identified IP address.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Router Evidence</h3>
+        <p>
+          Repeated authentication failures followed by
+          successful connection events involving CAMAdmin.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Traffic Evidence</h3>
+        <p>
+          A recorded transmission volume associated
+          with the same external IP address.
+        </p>
+      </div>
+    </div>
+    <p>
+      The shared IP address provides a useful correlation
+      point across the available records. However, matching
+      IP addresses do not independently prove that all
+      events were part of the same activity or session.
+    </p>
+  </div>
+
+  <h3>05. Indicators Requiring Further Validation</h3>
+  <div class="panel">
+    <ul>
+      <li>Repeated failed router authentication attempts.</li>
+      <li>Successful connection events following authentication failures.</li>
+      <li>External HTTPS connections recorded by the firewall.</li>
+      <li>Significant recorded network transmission volume.</li>
+      <li>Repeated appearance of the same external IP address across different log sources.</li>
+    </ul>
+    <p class="muted">
+      These are investigation indicators, not confirmed
+      indicators of compromise.
+    </p>
+  </div>
+
+  <h3>06. Security Risks and Potential Impact</h3>
+  <div class="grid">
+    <div class="card">
+      <h3>Unauthorised Access</h3>
+      <p>
+        Successful access following repeated failed
+        authentication attempts may indicate a need
+        to review account security.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Credential Exposure</h3>
+      <p>
+        Weak or reused credentials may increase the
+        risk of unauthorised router access.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Unusual Network Activity</h3>
+      <p>
+        Unexpected traffic volume may require investigation
+        to determine its origin and purpose.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Insufficient Monitoring</h3>
+      <p>
+        Incomplete event correlation may make it difficult
+        to distinguish legitimate activity from suspicious behaviour.
+      </p>
+    </div>
+  </div>
+
+  <h3>07. Recommended Investigation and Response Actions</h3>
+  <div class="panel">
+    <ol>
+      <li>
+        <strong>Validate connection details:</strong>
+        Review timestamps, source and destination addresses,
+        ports and connection direction.
+      </li>
+      <li>
+        <strong>Review router authentication:</strong>
+        Verify whether the successful CAMAdmin connection
+        was authorised and identify the account owner.
+      </li>
+      <li>
+        <strong>Secure router access:</strong>
+        Review administrator accounts, change weak credentials
+        and restrict management access to trusted networks.
+      </li>
+      <li>
+        <strong>Investigate traffic volume:</strong>
+        Examine traffic direction, duration, protocols
+        and destination details to determine whether
+        the recorded volume was expected.
+      </li>
+      <li>
+        <strong>Correlate event timelines:</strong>
+        Compare timestamps across firewall, router
+        and network traffic records.
+      </li>
+      <li>
+        <strong>Improve monitoring:</strong>
+        Enable appropriate logging, alerting and
+        regular review of network authentication events.
+      </li>
+    </ol>
+  </div>
+
+  <h3>08. Investigation Findings</h3>
+  <div class="grid">
+    <div class="card">
+      <h3>Observed Evidence</h3>
+      <ul>
+        <li>External firewall connection activity.</li>
+        <li>Repeated router authentication failures.</li>
+        <li>Subsequent successful connection events.</li>
+        <li>Recorded network transmission volume.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Assessment</h3>
+      <ul>
+        <li>Authentication activity requires validation.</li>
+        <li>Network traffic requires contextual analysis.</li>
+        <li>Firewall actions require connection review.</li>
+        <li>Additional evidence is needed to confirm compromise.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Conclusion</h3>
+    <p>
+      The review identified several network events
+      requiring further investigation, including repeated
+      router authentication failures, subsequent successful
+      connection events and significant recorded traffic volume.
+    </p>
+    <p>
+      Correlation across firewall, router and network
+      traffic records provides a stronger preliminary
+      understanding of the activity than reviewing each
+      source independently.
+    </p>
+    <p class="muted">
+      The available evidence does not independently
+      confirm unauthorised access, data exfiltration
+      or a successful network compromise. Further
+      validation is required.
+    </p>
+  </div>
+
+  <h3>Skills Practised</h3>
+  <p>
+    Firewall Log Analysis · Router Log Review ·
+    Network Traffic Analysis · Authentication Monitoring ·
+    Event Correlation · Security Risk Assessment ·
+    Incident Investigation · Network Security Recommendations
+  </p>
+</section>
+
 
   <section id="methodology">
     <h2>Investigation Methodology</h2>
