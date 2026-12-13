@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khoi Nguyen | Cybersecurity Portfolio</title>
+<style>
+:root {
+  --bg: #080d18;
+  --panel: #111b2d;
+  --border: #24334a;
+  --text: #e5edf8;
+  --muted: #91a2bb;
+  --blue: #38bdf8;
+  --green: #34d399;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+header {
+  border-bottom: 1px solid var(--border);
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo { font-weight: bold; letter-spacing: 1px; }
+.logo span { color: var(--blue); }
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 14px;
+}
+nav a:hover { color: var(--blue); }
+.container { max-width: 1150px; margin: auto; padding: 55px 24px; }
+.hero {
+  padding: 45px 0 55px;
+}
+.tag {
+  color: var(--green);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+h1 { font-size: clamp(36px, 6vw, 58px); line-height: 1.1; margin: 15px 0; }
+h1 span { color: var(--blue); }
+.hero p { max-width: 650px; color: var(--muted); }
+.button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 11px 18px;
+  border: 1px solid var(--blue);
+  border-radius: 7px;
+  color: var(--blue);
+  text-decoration: none;
+  font-size: 14px;
+}
+.section-title { margin: 15px 0 25px; font-size: 25px; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 55px;
+}
+.stat, .card, .about {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+}
+.stat strong { display: block; font-size: 23px; color: var(--blue); }
+.stat small, .muted { color: var(--muted); }
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.card { transition: .2s; }
+.card:hover {
+  border-color: var(--blue);
+  transform: translateY(-3px);
+}
+.card-icon { font-size: 27px; }
+.card h3 { margin: 12px 0 6px; }
+.card p { color: var(--muted); font-size: 14px; min-height: 48px; }
+.card a { color: var(--blue); text-decoration: none; font-size: 14px; }
+.status { font-size: 11px; color: var(--green); letter-spacing: 1px; }
+.skills { display: flex; flex-wrap: wrap; gap: 10px; }
+.skill {
+  padding: 8px 13px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.about { color: var(--muted); }
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  font-size: 13px;
+}
+@media(max-width:650px) {
+  header { padding: 16px 5%; }
+  nav a { margin-left: 10px; font-size: 12px; }
+  .stats, .projects { grid-template-columns: 1fr; }
+  .container { padding: 35px 18px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">KHOI<span>.</span>NGUYEN</div>
+  <nav>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="tag">Cybersecurity Portfolio / Adelaide, Australia</div>
+    <h1>Exploring the world of<br><span>Cybersecurity.</span></h1>
+    <p>
+      Welcome to my technical portfolio. I am developing my skills
+      in cybersecurity, database security, network analysis and
+      incident investigation through practical training and projects.
+    </p>
+    <a class="button" href="#projects">Explore my projects →</a>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <strong>04</strong>
+      <small>Portfolio Projects</small>
+    </div>
+    <div class="stat">
+      <strong>SQL</strong>
+      <small>Database Analysis</small>
+    </div>
+    <div class="stat">
+      <strong>Cyber</strong>
+      <small>Career Development</small>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="tag">Technical Work</div>
+    <h2 class="section-title">Featured Projects</h2>
+
+    <div class="projects">
+
+      <article class="card">
+        <div class="card-icon">🛡️</div>
+        <div class="status">ACADEMIC PRACTICAL PROJECT</div>
+        <h3>Ransomware Investigation</h3>
+        <p>
+          Investigating a simulated ransomware incident using
+          multiple security log sources, SQL queries and event timelines.
+        </p>
+        <a href="01-ransomware-investigation/README.md">
+          Explore project →
+        </a>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🗄️</div>
+        <div class="status">ACADEMIC PRACTICAL PROJECT</div>
+        <h3>Database Security</h3>
+        <p>
+          MySQL database creation, employee records,
+          SQL operations and an MD5 hashing exercise.
+        </p>
+        <a href="01-ransomware-investigation/README.md">
+          Explore project →
+        </a>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🌐</div>
+        <div class="status">ACADEMIC PRACTICAL PROJECT</div>
+        <h3>Network Log Analysis</h3>
+        <p>
+          Reviewing firewall, router and network traffic logs
+          to investigate suspicious connection activity.
+        </p>
+        <a href="01-ransomware-investigation/README.md">
+          Explore project →
+        </a>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🏥</div>
+        <div class="status">ACADEMIC SYSTEM DESIGN</div>
+        <h3>Hospital Bed Management</h3>
+        <p>
+          Business analysis and system design for hospital
+          admissions, bed allocation and patient transfers.
+        </p>
+        <span class="muted">Documentation coming soon</span>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="skills" style="margin-top:55px">
+    <div class="tag">Technical Toolkit</div>
+    <h2 class="section-title">Skills & Technologies</h2>
+    <div class="skills">
+      <span class="skill">MySQL</span>
+      <span class="skill">SQL</span>
+      <span class="skill">Wireshark</span>
+      <span class="skill">Network Fundamentals</span>
+      <span class="skill">Security Log Analysis</span>
+      <span class="skill">Database Security</span>
+      <span class="skill">Excel</span>
+      <span class="skill">Python Fundamentals</span>
+      <span class="skill">Business Analysis</span>
+    </div>
+  </section>
+
+  <section id="about" style="margin-top:55px">
+    <div class="tag">Profile</div>
+    <h2 class="section-title">About Me</h2>
+    <div class="about">
+      I have an academic background in Computer Science and
+      experience in business analysis and software testing.
+      I am currently developing my cybersecurity knowledge
+      through Certificate IV Cyber Security training at Comtech.
+      <br><br>
+      My interests include security analysis, incident investigation,
+      database security and identifying potential risks.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Khoi Nguyen · Cybersecurity Portfolio · Adelaide, Australia
+</footer>
+
+</body>
+</html>
