@@ -222,5 +222,52 @@ flowchart LR
 
 *Note: This is a proposed high-level use case model. Staff roles and permissions would be confirmed during detailed system design.*
 
+---
+
+## Business Process Flow
+
+The following workflow illustrates the proposed patient admission, bed allocation, transfer and discharge process.
+
+```mermaid
+flowchart TD
+    A([Patient Arrives]) --> B[Register Patient]
+    B --> C[Check Clinical Requirements]
+    C --> D{Suitable Bed Available?}
+
+    D -- Yes --> E[Check Waiting Queue]
+    E --> F{Other Eligible Patients Waiting?}
+    F -- Yes --> G[Allocate Bed to First Eligible Patient]
+    F -- No --> H[Allocate Bed to Current Patient]
+    G --> I[Update Bed Status to Occupied]
+    H --> I
+
+    D -- No --> J[Add Patient to Waiting Queue]
+    J --> K[Consider Suitable Alternative Ward or Approved Waiting Area]
+    K --> L[Monitor Bed Availability]
+    L --> E
+
+    I --> M{Patient Needs Ward Transfer?}
+    M -- Yes --> N[Check Suitable Bed in Destination Ward]
+    N --> O[Record Previous and New Ward/Bed]
+    O --> P[Update Bed Allocation]
+    P --> Q[Continue Patient Stay]
+    M -- No --> Q
+
+    Q --> R{Temporary Diagnostic Procedure?}
+    R -- Yes --> S[Patient Leaves Bed Temporarily]
+    S --> T[Keep Bed Status as Occupied]
+    T --> Q
+    R -- No --> U{Patient Discharged?}
+
+    U -- No --> Q
+    U -- Yes --> V[Complete Discharge]
+    V --> W[Release Bed After Required Checks]
+    W --> X[Update Bed Status to Available]
+    X --> Y([Process Completed])
+```
+
+*Note: This is a conceptual workflow. Clinical suitability, emergency prioritisation, cleaning and bed-release procedures must follow hospital policy.*
+
+
 
 
