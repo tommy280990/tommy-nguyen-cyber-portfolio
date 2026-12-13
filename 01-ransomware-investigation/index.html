@@ -511,66 +511,327 @@
 
   </section>
 
-  <section id="database">
-    <span class="number">MODULE 02</span>
-    <h2>Database Security</h2>
-    <p class="muted">
-      Practical database exercise using MySQL to create and manage
-      employee records and perform basic SQL operations.
-    </p>
 
+<section id="database">
+  <span class="number">MODULE 02</span>
+  <h2>Database Security Investigation</h2>
+  <p class="muted">
+    A practical MySQL exercise examining database creation,
+    employee record management, data integrity and hashing
+  </p>
+
+  <div class="panel">
+    <h3>Project Overview</h3>
+    <p>
+      This module documents a practical database exercise
+      involving the creation of an employee database,
+      structured data storage, SQL record insertion and
+      the application of the MD5 hashing function.
+    </p>
+    <p class="muted">
+      The exercise is extended with a security assessment
+      covering data integrity, sensitive information
+      handling and database security recommendations.
+    </p>
+  </div>
+
+  <h3>01. Database Architecture</h3>
+  <div class="grid">
+    <div class="card">
+      <h3>Database</h3>
+      <p><code>&lt;student_name&gt;_employees_db</code></p>
+      <p class="muted">Created to store employee information.</p>
+    </div>
+    <div class="card">
+      <h3>Table</h3>
+      <p><code>employee_info</code></p>
+      <p class="muted">Stores employee identity, employment and contact fields.</p>
+    </div>
+    <div class="card">
+      <h3>Primary Key</h3>
+      <p><code>employee_ID</code></p>
+      <p class="muted">Provides a unique identifier for each employee record.</p>
+    </div>
+  </div>
+
+  <h3>02. Table Structure</h3>
+  <div class="panel">
+    <p>The employee_info table contains the following fields:</p>
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;text-align:left;">
+        <thead>
+          <tr style="border-bottom:1px solid #38516b;">
+            <th style="padding:10px;">Column</th>
+            <th style="padding:10px;">Data Type</th>
+            <th style="padding:10px;">Constraint</th>
+            <th style="padding:10px;">Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:10px;">employee_ID</td><td>INT</td><td>PRIMARY KEY, NOT NULL</td><td>Employee identifier</td></tr>
+          <tr><td style="padding:10px;">name</td><td>CHAR(10)</td><td>NOT NULL</td><td>Employee name</td></tr>
+          <tr><td style="padding:10px;">date_of_birth</td><td>DATE</td><td>NOT NULL</td><td>Date of birth</td></tr>
+          <tr><td style="padding:10px;">position</td><td>CHAR(20)</td><td>NOT NULL</td><td>Job position</td></tr>
+          <tr><td style="padding:10px;">email</td><td>VARCHAR(50)</td><td>NOT NULL</td><td>Email address</td></tr>
+          <tr><td style="padding:10px;">phone_no</td><td>VARCHAR(45)</td><td>NOT NULL</td><td>Phone number or hash value</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3>03. SQL Implementation</h3>
+  <div class="panel">
+    <h3>Creating the Employee Table</h3>
+    <p>
+      The table was designed with a primary key and NOT NULL
+      constraints to support basic record integrity.
+    </p>
+    <pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#071522;padding:16px;border-radius:8px;color:#7dd3fc;">CREATE TABLE `&lt;student_name&gt;_employees_db`.`employee_info` (
+  `employee_ID` INT NOT NULL,
+  `name` CHAR(10) NOT NULL,
+  `date_of_birth` DATE NOT NULL,
+  `position` CHAR(20) NOT NULL,
+  `email` VARCHAR(50) NOT NULL,
+  `phone_no` VARCHAR(45) NOT NULL,
+  PRIMARY KEY (`employee_ID`)
+);</pre>
+  </div>
+
+  <div class="panel">
+    <h3>Inserting Employee Records</h3>
+    <p>
+      Multiple employee records were inserted into the
+      database using an SQL INSERT statement.
+    </p>
+    <pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#071522;padding:16px;border-radius:8px;color:#7dd3fc;">INSERT INTO employee_info
+(employee_ID, name, date_of_birth,
+ position, email, phone_no)
+VALUES
+(1234, 'Mary', '1991-01-01', 'Engineer',
+ 'Mary.1991@wpt.com', '981'),
+(2345, 'Samuel', '1992-02-02', 'CEO',
+ 'Samuel.1992@wpt.com', '982'),
+(3456, 'John', '1983-03-03', 'Data Analyst',
+ 'John.1983@wpt.com', '984');</pre>
+    <p class="muted">
+      The original practical exercise included additional
+      employee records. The examples above are shortened
+      for presentation.
+    </p>
+  </div>
+
+  <div class="panel">
+    <h3>Inserting a New Employee with MD5 Hashing</h3>
+    <p>
+      The exercise required adding James's details while
+      applying the SQL MD5() function to the supplied
+      phone-number value.
+    </p>
+    <pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#071522;padding:16px;border-radius:8px;color:#7dd3fc;">INSERT INTO employee_info
+(employee_ID, name, date_of_birth,
+ position, email, phone_no)
+VALUES
+(1257, 'James', '1994-11-18',
+ 'Engineer', 'James.1994@wpt.com',
+ MD5('993'));</pre>
+  </div>
+
+  <h3>04. SQL Operations and Data Integrity</h3>
+  <div class="grid">
+    <div class="card">
+      <h3>CREATE TABLE</h3>
+      <p>Defines the database table and its column structure.</p>
+    </div>
+    <div class="card">
+      <h3>INSERT</h3>
+      <p>Adds employee records to the database.</p>
+    </div>
+    <div class="card">
+      <h3>SELECT</h3>
+      <p>Retrieves records for inspection and review.</p>
+    </div>
+    <div class="card">
+      <h3>Primary Key</h3>
+      <p>Helps prevent duplicate employee identifiers.</p>
+    </div>
+    <div class="card">
+      <h3>NOT NULL</h3>
+      <p>Prevents required fields from containing NULL values.</p>
+    </div>
+    <div class="card">
+      <h3>Data Types</h3>
+      <p>Defines how employee information is stored and interpreted.</p>
+    </div>
+  </div>
+
+  <div class="notice">
+    <strong>Data integrity consideration:</strong>
+    Primary keys and NOT NULL constraints provide basic
+    integrity controls. Additional validation is needed
+    to enforce valid email formats, appropriate date values
+    and unique contact details where required.
+  </div>
+
+  <h3>05. MD5 Hashing Security Assessment</h3>
+  <div class="panel">
+    <p>
+      The practical exercise used the SQL MD5() function
+      to generate a hash from the supplied phone-number value.
+    </p>
+    <p>
+      MD5 is a cryptographic hash function, not encryption.
+      It produces a fixed-length digest and is not designed
+      to be reversed through decryption.
+    </p>
     <div class="grid">
       <div class="card">
-        <h3>Database Creation</h3>
-        <p>
-          Created a database using the required naming convention:
-          <code>yourname_employees_DB</code>.
-        </p>
+        <h3>MD5 Characteristics</h3>
+        <ul>
+          <li>Produces a 128-bit hash.</li>
+          <li>Deterministic output for the same input.</li>
+          <li>Does not use a salt in this exercise.</li>
+          <li>Vulnerable to collision attacks.</li>
+        </ul>
       </div>
       <div class="card">
-        <h3>Table Structure</h3>
-        <p>
-          Designed an <code>employee_info</code> table with employee
-          ID, name, date of birth, position, email and phone number fields.
-        </p>
-      </div>
-      <div class="card">
-        <h3>Primary Key</h3>
-        <p>
-          Used <code>employee_ID</code> as the primary key to identify
-          employee records.
-        </p>
-      </div>
-      <div class="card">
-        <h3>SQL Operations</h3>
-        <p>
-          Practised inserting employee records, selecting table data
-          and adding a new employee record.
-        </p>
+        <h3>Security Limitations</h3>
+        <ul>
+          <li>Fast hashing makes brute-force guessing easier.</li>
+          <li>Common values can be guessed using precomputed lists.</li>
+          <li>Unsuitable for modern password storage.</li>
+          <li>Hashing does not replace access control or encryption.</li>
+        </ul>
       </div>
     </div>
+    <div class="notice">
+      <strong>Security clarification:</strong>
+      Hashing a phone number does not automatically make
+      the information anonymous or secure. Phone numbers
+      have a limited range and may be vulnerable to guessing.
+    </div>
+  </div>
 
-    <h3>MD5 Hashing Exercise</h3>
-    <div class="panel">
+  <h3>06. Database Security Risks</h3>
+  <div class="grid">
+    <div class="card">
+      <h3>Excessive Privileges</h3>
       <p>
-        The practical task included applying the SQL
-        <code>MD5()</code> function to a supplied phone-number value
-        when inserting an employee record.
-      </p>
-      <p class="muted">
-        MD5 is a legacy hash function and is not suitable for modern
-        password storage. This section describes the classroom
-        exercise, not a recommendation for production security.
+        Users with unnecessary database permissions may
+        access or modify records beyond their responsibilities.
       </p>
     </div>
+    <div class="card">
+      <h3>SQL Injection</h3>
+      <p>
+        Unsafe application queries may allow malicious
+        input to interfere with database operations.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Sensitive Data Exposure</h3>
+      <p>
+        Employee contact details and personal information
+        require appropriate protection and access restrictions.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Weak Data Protection</h3>
+      <p>
+        Unsuitable hashing methods may expose sensitive
+        values to guessing and other attacks.
+      </p>
+    </div>
+  </div>
 
-    <h3>Skills Practised</h3>
+  <p class="muted">
+    These are general database security risks considered
+    in the assessment. They were not confirmed vulnerabilities
+    discovered through penetration testing in this exercise.
+  </p>
+
+  <h3>07. Security Recommendations</h3>
+  <div class="panel">
+    <ol>
+      <li>
+        <strong>Apply least privilege:</strong>
+        Grant database users only the permissions required
+        for their roles.
+      </li>
+      <li>
+        <strong>Use parameterised queries:</strong>
+        Reduce SQL injection risk by separating SQL commands
+        from user-supplied input.
+      </li>
+      <li>
+        <strong>Protect sensitive information:</strong>
+        Apply appropriate encryption and access controls
+        to personal and confidential records.
+      </li>
+      <li>
+        <strong>Use secure password hashing:</strong>
+        Use Argon2id, bcrypt or scrypt rather than MD5
+        for password storage.
+      </li>
+      <li>
+        <strong>Validate input:</strong>
+        Check data formats, required fields and business rules.
+      </li>
+      <li>
+        <strong>Maintain backups and audit logs:</strong>
+        Support recovery and investigation of unauthorised
+        database activity.
+      </li>
+    </ol>
+  </div>
+
+  <h3>08. Investigation Findings</h3>
+  <div class="grid">
+    <div class="card">
+      <h3>Practical Work Completed</h3>
+      <ul>
+        <li>Created an employee table using MySQL.</li>
+        <li>Defined a primary key and required fields.</li>
+        <li>Inserted employee records.</li>
+        <li>Applied MD5() to a supplied value.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Security Knowledge Applied</h3>
+      <ul>
+        <li>Reviewed basic data integrity controls.</li>
+        <li>Distinguished hashing from encryption.</li>
+        <li>Identified limitations of MD5.</li>
+        <li>Considered database security risks and controls.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Conclusion</h3>
     <p>
-      MySQL database creation · Table design · Primary keys ·
-      INSERT statements · SELECT queries · Basic data handling ·
-      Hashing concepts
+      This practical exercise demonstrated fundamental
+      MySQL database operations and employee record management.
+      The security assessment highlighted the importance of
+      data integrity, appropriate access controls and secure
+      handling of sensitive information.
     </p>
-  </section>
+    <p class="muted">
+      The database security risks and recommendations are
+      analytical extensions of the practical exercise.
+      No penetration test or live database security audit
+      is claimed.
+    </p>
+  </div>
+
+  <h3>Skills Practised</h3>
+  <p>
+    MySQL · Database Creation · Table Design · Primary Keys ·
+    SQL INSERT · SQL SELECT · Data Integrity · MD5 Hashing ·
+    Database Security Concepts · Security Risk Assessment
+  </p>
+
+</section>
+
 
   <section id="network">
     <span class="number">MODULE 03</span>
