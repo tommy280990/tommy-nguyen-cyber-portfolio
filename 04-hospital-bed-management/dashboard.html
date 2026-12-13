@@ -169,7 +169,13 @@ btn.className="bed "+b.status;
 btn.type="button";
 btn.innerHTML=`<strong>🛏️ Bed ${b.ward==="Ward A"?"A":"B"}-${String(b.number).padStart(2,"0")}</strong>${names[b.status]}<small>${p?p.name:b.status==="available"?"Ready for allocation":"Not available"}</small>`;
 if(p){
-btn.addEventListener("mouseenter",()=>showPatient(b.number));
+btn.addEventListener("mouseenter", () => {
+  showPatient(b.number);
+});
+
+btn.addEventListener("mouseleave", () => {
+  closePatient();
+});
 btn.addEventListener("focus",()=>showPatient(b.number));
 btn.addEventListener("click",()=>showPatient(b.number));
 }else btn.addEventListener("click",()=>showStatus(b));
