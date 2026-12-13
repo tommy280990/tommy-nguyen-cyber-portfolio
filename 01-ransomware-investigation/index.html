@@ -1,1 +1,134 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ransomware Investigation | Khoi Nguyen</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#e5edf8;font-family:Arial,sans-serif;line-height:1.65}
+header{padding:20px 7%;border-bottom:1px solid #26354a;display:flex;justify-content:space-between}
+header a{color:#38bdf8;text-decoration:none}
+main{max-width:1050px;margin:auto;padding:45px 22px}
+.tag{color:#34d399;font-size:12px;letter-spacing:2px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.2}
+h2{font-size:23px;margin-top:40px}
+p,.muted{color:#9aabc1}
+.panel{background:#111b2d;border:1px solid #26354a;border-radius:12px;padding:22px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.item{background:#0c1525;border:1px solid #26354a;padding:15px;border-radius:9px}
+.timeline{border-left:2px solid #38bdf8;margin:25px 0 25px 8px;padding-left:25px}
+.event{position:relative;margin-bottom:27px}
+.event:before{content:"";position:absolute;left:-32px;top:7px;width:11px;height:11px;background:#38bdf8;border-radius:50%}
+.date{color:#38bdf8;font-size:13px;font-weight:bold}
+code{color:#34d399;background:#0a1322;padding:3px 6px;border-radius:4px}
+footer{border-top:1px solid #26354a;text-align:center;padding:25px;color:#8294aa}
+@media(max-width:650px){.grid{grid-template-columns:1fr}header{padding:17px 5%}}
+</style>
+</head>
+<body>
+<header>
+  <strong>KHOI<span style="color:#38bdf8">.</span>NGUYEN</strong>
+  <a href="../">← Back to Portfolio</a>
+</header>
+
+<main>
+  <div class="tag">PROJECT 01 / CYBERSECURITY</div>
+  <h1>Ransomware Investigation</h1>
+  <p>Cybersecurity Data Analysis & Incident Investigation</p>
+
+  <div class="panel">
+    <div class="tag">PROJECT OVERVIEW</div>
+    <p>
+      An academic practical assignment completed during
+      Certificate IV Cyber Security training at Comtech.
+      The project involved analysing simulated security logs
+      to investigate suspicious network activity and a potential
+      ransomware incident.
+    </p>
+    <p><strong>Tools:</strong> MySQL, SQL, CSV datasets</p>
+    <p><strong>Scope:</strong> Five security log sources</p>
+  </div>
+
+  <h2>01. Investigation Data Sources</h2>
+  <div class="grid">
+    <div class="item">🛡️ <strong>Antivirus Logs</strong><br><span class="muted">Malware detection events</span></div>
+    <div class="item">🔥 <strong>Firewall Logs</strong><br><span class="muted">External connection activity</span></div>
+    <div class="item">🌐 <strong>Router Logs</strong><br><span class="muted">Connection attempts</span></div>
+    <div class="item">📡 <strong>Network Traffic Logs</strong><br><span class="muted">Network data transmission</span></div>
+    <div class="item">🗄️ <strong>File Server Logs</strong><br><span class="muted">Login and file activity</span></div>
+  </div>
+
+  <h2>02. Preliminary Investigation Timeline</h2>
+  <p class="muted">Based on the findings recorded in the original academic assignment. Events require validation against source logs.</p>
+
+  <div class="panel timeline">
+    <div class="event">
+      <div class="date">09 AUG 2024 · 15:27</div>
+      <strong>Suspicious executable detected</strong>
+      <p>Antivirus log reportedly recorded a critical detection involving Adobe-License-Key-Cracker.exe on CAM-PC-01.</p>
+    </div>
+    <div class="event">
+      <div class="date">13 AUG 2024 · 03:00</div>
+      <strong>External connection activity</strong>
+      <p>Firewall log recorded activity involving IP address 142.250.74.206.</p>
+    </div>
+    <div class="event">
+      <div class="date">13 AUG 2024 · 03:11</div>
+      <strong>Router connection attempts</strong>
+      <p>Multiple failed connection attempts were reportedly followed by a successful connection involving the same IP address.</p>
+    </div>
+    <div class="event">
+      <div class="date">23 AUG 2024 · 23:58</div>
+      <strong>Unusual successful login</strong>
+      <p>File server log reportedly recorded an unusual successful login.</p>
+    </div>
+    <div class="event">
+      <div class="date">24 AUG 2024 · 00:04–00:58</div>
+      <strong>Suspicious account activity</strong>
+      <p>Unusual bank account access activity was recorded, followed by a completed log-off event.</p>
+    </div>
+    <div class="event">
+      <div class="date">26 AUG 2024 · 08:30</div>
+      <strong>Potential ransomware indicator</strong>
+      <p>README.txt was reportedly found on the user's desktop. Its contents have not yet been independently verified.</p>
+    </div>
+  </div>
+
+  <h2>03. Preliminary Findings</h2>
+  <div class="panel">
+    <p>
+      The reported records indicate suspicious external connection
+      activity, unusual authentication events and a possible
+      ransomware-related file.
+    </p>
+    <p>
+      The IP address, attack entry point, relationship between
+      individual events and any data exfiltration remain unconfirmed.
+      Further analysis of the original datasets is required.
+    </p>
+  </div>
+
+  <h2>04. Investigation Methodology</h2>
+  <div class="panel">
+    <ol>
+      <li>Import security CSV datasets into MySQL.</li>
+      <li>Review records from each security log source.</li>
+      <li>Query suspicious connection and authentication events.</li>
+      <li>Correlate timestamps across multiple log sources.</li>
+      <li>Document findings and investigation limitations.</li>
+    </ol>
+  </div>
+
+  <h2>05. Project Status</h2>
+  <p class="muted">
+    Academic project documentation in progress.
+    SQL queries, screenshots and verified evidence will be added
+    as they are reconstructed and validated.
+  </p>
+</main>
+<footer>Khoi Nguyen · Cybersecurity Portfolio · Academic Project</footer>
+</body>
+</html>
