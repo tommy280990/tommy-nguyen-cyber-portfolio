@@ -369,7 +369,87 @@ erDiagram
 7. A bed assigned to an admitted patient remains Occupied during temporary diagnostic absence.
 
 *Note: This ERD represents a proposed logical database design for an academic project. It is not a deployed production database.*
+---
 
+## Detailed Database Schema
+
+The proposed database structure supports patient admissions, hospital ward management, bed allocation, patient transfers and waiting queue management.
+
+### Entity Relationship Diagram (ERD)
+
+```mermaid
+erDiagram
+    PATIENT ||--o{ ADMISSION : has
+    WARD ||--o{ ROOM : contains
+    ROOM ||--o{ BED : contains
+    WARD ||--o{ ADMISSION : receives
+    ADMISSION ||--o{ BED_ALLOCATION : assigned
+    BED ||--o{ BED_ALLOCATION : allocated
+    ADMISSION ||--o{ TRANSFER_HISTORY : records
+    WARD ||--o{ TRANSFER_HISTORY : source
+    WARD ||--o{ TRANSFER_HISTORY : destination
+    ADMISSION ||--o| WAITING_QUEUE : enters
+
+    PATIENT {
+        int patient_id PK
+        string first_name
+        string last_name
+        date date_of_birth
+        string contact_number
+    }
+
+    ADMISSION {
+        int admission_id PK
+        int patient_id FK
+        int ward_id FK
+        datetime admission_date
+        datetime discharge_date
+        string admission_status
+    }
+
+    WARD {
+        int ward_id PK
+        string ward_name
+        string department
+    }
+
+    ROOM {
+        int room_id PK
+        int ward_id FK
+        string room_number
+    }
+
+    BED {
+        int bed_id PK
+        int room_id FK
+        string bed_number
+        string bed_status
+    }
+
+    BED_ALLOCATION {
+        int allocation_id PK
+        int admission_id FK
+        int bed_id FK
+        datetime allocation_start
+        datetime allocation_end
+    }
+
+    TRANSFER_HISTORY {
+        int transfer_id PK
+        int admission_id FK
+        int from_ward_id FK
+        int to_ward_id FK
+        datetime transfer_datetime
+        string transfer_reason
+    }
+
+    WAITING_QUEUE {
+        int queue_id PK
+        int admission_id FK
+        datetime queue_datetime
+        int queue_position
+        string queue_status
+    }
 
 
 
