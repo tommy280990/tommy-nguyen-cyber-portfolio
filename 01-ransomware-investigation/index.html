@@ -1,134 +1,410 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ransomware Investigation | Khoi Nguyen</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d18;color:#e5edf8;font-family:Arial,sans-serif;line-height:1.65}
-header{padding:20px 7%;border-bottom:1px solid #26354a;display:flex;justify-content:space-between}
-header a{color:#38bdf8;text-decoration:none}
-main{max-width:1050px;margin:auto;padding:45px 22px}
-.tag{color:#34d399;font-size:12px;letter-spacing:2px}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.2}
-h2{font-size:23px;margin-top:40px}
-p,.muted{color:#9aabc1}
-.panel{background:#111b2d;border:1px solid #26354a;border-radius:12px;padding:22px;margin:18px 0}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.item{background:#0c1525;border:1px solid #26354a;padding:15px;border-radius:9px}
-.timeline{border-left:2px solid #38bdf8;margin:25px 0 25px 8px;padding-left:25px}
-.event{position:relative;margin-bottom:27px}
-.event:before{content:"";position:absolute;left:-32px;top:7px;width:11px;height:11px;background:#38bdf8;border-radius:50%}
-.date{color:#38bdf8;font-size:13px;font-weight:bold}
-code{color:#34d399;background:#0a1322;padding:3px 6px;border-radius:4px}
-footer{border-top:1px solid #26354a;text-align:center;padding:25px;color:#8294aa}
-@media(max-width:650px){.grid{grid-template-columns:1fr}header{padding:17px 5%}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cybersecurity Investigation | Portfolio</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #08111f;
+      color: #e5edf7;
+      line-height: 1.7;
+    }
+    a { color: #38bdf8; text-decoration: none; }
+    a:hover { color: #7dd3fc; }
+    .container { width: 90%; max-width: 1100px; margin: auto; }
+    header {
+      padding: 65px 0 45px;
+      background: linear-gradient(135deg, #10243d, #0b1728);
+      border-bottom: 1px solid #243b55;
+    }
+    .tag {
+      display: inline-block;
+      padding: 5px 12px;
+      border: 1px solid #256b91;
+      border-radius: 20px;
+      color: #7dd3fc;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+    h1 { font-size: 38px; line-height: 1.2; margin: 18px 0; }
+    h2 { color: #7dd3fc; margin-top: 0; }
+    h3 { color: #f0f6ff; }
+    .subtitle { color: #a9bbd0; max-width: 760px; }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .nav a, .back {
+      display: inline-block;
+      padding: 10px 16px;
+      background: #12304a;
+      border: 1px solid #28506e;
+      border-radius: 7px;
+    }
+    section { padding: 45px 0; border-bottom: 1px solid #1d3045; }
+    .panel {
+      background: #101f32;
+      border: 1px solid #263d55;
+      border-radius: 12px;
+      padding: 24px;
+      margin: 18px 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: #101f32;
+      border: 1px solid #263d55;
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .number { color: #38bdf8; font-size: 13px; font-weight: bold; }
+    .muted { color: #9aacc1; }
+    .timeline {
+      border-left: 2px solid #287ca5;
+      margin-left: 8px;
+      padding-left: 22px;
+    }
+    .event { margin: 0 0 25px; position: relative; }
+    .event::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background: #38bdf8;
+      border-radius: 50%;
+      position: absolute;
+      left: -28px;
+      top: 8px;
+    }
+    code {
+      color: #7dd3fc;
+      background: #071522;
+      padding: 3px 6px;
+      border-radius: 4px;
+      overflow-wrap: anywhere;
+    }
+    .notice {
+      border-left: 4px solid #d6a84b;
+      background: #282417;
+      padding: 15px 18px;
+      color: #e9d9ae;
+      border-radius: 5px;
+    }
+    footer { padding: 30px 0; color: #8da2b9; font-size: 13px; }
+    @media(max-width:600px) {
+      h1 { font-size: 30px; }
+      header { padding: 45px 0 35px; }
+    }
+  </style>
 </head>
 <body>
+
 <header>
-  <strong>KHOI<span style="color:#38bdf8">.</span>NGUYEN</strong>
-  <a href="../">← Back to Portfolio</a>
+  <div class="container">
+    <span class="tag">ACADEMIC PRACTICAL PROJECT</span>
+    <h1>Cybersecurity Investigation</h1>
+    <p class="subtitle">
+      An integrated academic practical project exploring database
+      operations, network security logs and a simulated ransomware
+      incident through SQL queries and security event analysis.
+    </p>
+    <div class="nav">
+      <a href="#overview">Overview</a>
+      <a href="#ransomware">01 Ransomware</a>
+      <a href="#database">02 Database</a>
+      <a href="#network">03 Network Logs</a>
+      <a href="#methodology">Methodology</a>
+    </div>
+  </div>
 </header>
 
-<main>
-  <div class="tag">PROJECT 01 / CYBERSECURITY</div>
-  <h1>Ransomware Investigation</h1>
-  <p>Cybersecurity Data Analysis & Incident Investigation</p>
+<main class="container">
 
-  <div class="panel">
-    <div class="tag">PROJECT OVERVIEW</div>
-    <p>
-      An academic practical assignment completed during
-      Certificate IV Cyber Security training at Comtech.
-      The project involved analysing simulated security logs
-      to investigate suspicious network activity and a potential
-      ransomware incident.
+  <section id="overview">
+    <h2>Project Overview</h2>
+    <div class="panel">
+      <p>
+        This project combines three connected practical activities:
+        investigating a simulated ransomware incident, working with
+        a MySQL employee database, and reviewing multiple network
+        security log sources.
+      </p>
+      <p class="muted">
+        The work is presented as an academic exercise. Observations
+        are preliminary and should be validated against the original
+        datasets before being treated as confirmed security findings.
+      </p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="number">MODULE 01</div>
+        <h3>Ransomware Investigation</h3>
+        <p class="muted">Antivirus events, file server activity and investigation timeline.</p>
+      </div>
+      <div class="card">
+        <div class="number">MODULE 02</div>
+        <h3>Database Security</h3>
+        <p class="muted">MySQL database creation, employee records and SQL operations.</p>
+      </div>
+      <div class="card">
+        <div class="number">MODULE 03</div>
+        <h3>Network Log Analysis</h3>
+        <p class="muted">Firewall, router and network traffic log review.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ransomware">
+    <span class="number">MODULE 01</span>
+    <h2>Ransomware Investigation</h2>
+    <p class="muted">
+      Reviewing security events from multiple sources to build a
+      preliminary understanding of a simulated ransomware incident.
     </p>
-    <p><strong>Tools:</strong> MySQL, SQL, CSV datasets</p>
-    <p><strong>Scope:</strong> Five security log sources</p>
-  </div>
 
-  <h2>01. Investigation Data Sources</h2>
-  <div class="grid">
-    <div class="item">🛡️ <strong>Antivirus Logs</strong><br><span class="muted">Malware detection events</span></div>
-    <div class="item">🔥 <strong>Firewall Logs</strong><br><span class="muted">External connection activity</span></div>
-    <div class="item">🌐 <strong>Router Logs</strong><br><span class="muted">Connection attempts</span></div>
-    <div class="item">📡 <strong>Network Traffic Logs</strong><br><span class="muted">Network data transmission</span></div>
-    <div class="item">🗄️ <strong>File Server Logs</strong><br><span class="muted">Login and file activity</span></div>
-  </div>
+    <h3>Investigation Data Sources</h3>
+    <div class="grid">
+      <div class="card">
+        <h3>Antivirus Logs</h3>
+        <p>Reviewed a reported critical detection involving a suspicious executable.</p>
+      </div>
+      <div class="card">
+        <h3>File Server Logs</h3>
+        <p>Reviewed login activity, unusual account activity and a README.TXT file event.</p>
+      </div>
+      <div class="card">
+        <h3>Firewall Logs</h3>
+        <p>Reviewed external connection activity and reported connection volume.</p>
+      </div>
+      <div class="card">
+        <h3>Router Logs</h3>
+        <p>Reviewed repeated failed login attempts followed by a successful connection event.</p>
+      </div>
+      <div class="card">
+        <h3>Network Traffic Logs</h3>
+        <p>Reviewed a recorded data transmission volume associated with an IP address.</p>
+      </div>
+    </div>
 
-  <h2>02. Preliminary Investigation Timeline</h2>
-  <p class="muted">Based on the findings recorded in the original academic assignment. Events require validation against source logs.</p>
+    <h3>Preliminary Event Timeline</h3>
+    <div class="panel">
+      <div class="timeline">
+        <div class="event">
+          <strong>09 August 2024 – 15:27</strong>
+          <p>
+            Antivirus event recorded on CAM-PC-01. A critical detection
+            was reported involving
+            <code>Adobe-License-Key-Cracker.exe</code> in the
+            Administrator Downloads folder.
+          </p>
+        </div>
+        <div class="event">
+          <strong>13 August 2024 – 03:00</strong>
+          <p>
+            Firewall logs reportedly recorded external connection
+            activity involving <code>142.250.74.206</code>.
+          </p>
+        </div>
+        <div class="event">
+          <strong>13 August 2024 – 03:11</strong>
+          <p>
+            Router logs reportedly showed repeated failed login
+            attempts followed by a successful connection involving
+            the same IP address.
+          </p>
+        </div>
+        <div class="event">
+          <strong>23 August 2024 – 23:58</strong>
+          <p>
+            File server logs recorded a successful login that was
+            described in the initial review as unusual.
+          </p>
+        </div>
+        <div class="event">
+          <strong>24 August 2024 – 00:04</strong>
+          <p>
+            Further file server activity was reported involving
+            possible suspicious access to a bank account.
+          </p>
+        </div>
+        <div class="event">
+          <strong>24 August 2024 – 00:58</strong>
+          <p>File server log recorded a logout event.</p>
+        </div>
+        <div class="event">
+          <strong>26 August 2024 – 08:30</strong>
+          <p>
+            A <code>README.TXT</code> file was reported at
+            <code>%USER%/Desktop/Readme.txt</code>.
+          </p>
+        </div>
+      </div>
+    </div>
 
-  <div class="panel timeline">
-    <div class="event">
-      <div class="date">09 AUG 2024 · 15:27</div>
-      <strong>Suspicious executable detected</strong>
-      <p>Antivirus log reportedly recorded a critical detection involving Adobe-License-Key-Cracker.exe on CAM-PC-01.</p>
+    <div class="notice">
+      <strong>Investigation limitation:</strong>
+      The event sequence is based on preliminary notes from the
+      practical exercise. The IP address, login events and data
+      transmission volume do not independently prove attacker
+      identity, unauthorised access or data exfiltration.
     </div>
-    <div class="event">
-      <div class="date">13 AUG 2024 · 03:00</div>
-      <strong>External connection activity</strong>
-      <p>Firewall log recorded activity involving IP address 142.250.74.206.</p>
-    </div>
-    <div class="event">
-      <div class="date">13 AUG 2024 · 03:11</div>
-      <strong>Router connection attempts</strong>
-      <p>Multiple failed connection attempts were reportedly followed by a successful connection involving the same IP address.</p>
-    </div>
-    <div class="event">
-      <div class="date">23 AUG 2024 · 23:58</div>
-      <strong>Unusual successful login</strong>
-      <p>File server log reportedly recorded an unusual successful login.</p>
-    </div>
-    <div class="event">
-      <div class="date">24 AUG 2024 · 00:04–00:58</div>
-      <strong>Suspicious account activity</strong>
-      <p>Unusual bank account access activity was recorded, followed by a completed log-off event.</p>
-    </div>
-    <div class="event">
-      <div class="date">26 AUG 2024 · 08:30</div>
-      <strong>Potential ransomware indicator</strong>
-      <p>README.txt was reportedly found on the user's desktop. Its contents have not yet been independently verified.</p>
-    </div>
-  </div>
+  </section>
 
-  <h2>03. Preliminary Findings</h2>
-  <div class="panel">
-    <p>
-      The reported records indicate suspicious external connection
-      activity, unusual authentication events and a possible
-      ransomware-related file.
+  <section id="database">
+    <span class="number">MODULE 02</span>
+    <h2>Database Security</h2>
+    <p class="muted">
+      Practical database exercise using MySQL to create and manage
+      employee records and perform basic SQL operations.
     </p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Database Creation</h3>
+        <p>
+          Created a database using the required naming convention:
+          <code>yourname_employees_DB</code>.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Table Structure</h3>
+        <p>
+          Designed an <code>employee_info</code> table with employee
+          ID, name, date of birth, position, email and phone number fields.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Primary Key</h3>
+        <p>
+          Used <code>employee_ID</code> as the primary key to identify
+          employee records.
+        </p>
+      </div>
+      <div class="card">
+        <h3>SQL Operations</h3>
+        <p>
+          Practised inserting employee records, selecting table data
+          and adding a new employee record.
+        </p>
+      </div>
+    </div>
+
+    <h3>MD5 Hashing Exercise</h3>
+    <div class="panel">
+      <p>
+        The practical task included applying the SQL
+        <code>MD5()</code> function to a supplied phone-number value
+        when inserting an employee record.
+      </p>
+      <p class="muted">
+        MD5 is a legacy hash function and is not suitable for modern
+        password storage. This section describes the classroom
+        exercise, not a recommendation for production security.
+      </p>
+    </div>
+
+    <h3>Skills Practised</h3>
     <p>
-      The IP address, attack entry point, relationship between
-      individual events and any data exfiltration remain unconfirmed.
-      Further analysis of the original datasets is required.
+      MySQL database creation · Table design · Primary keys ·
+      INSERT statements · SELECT queries · Basic data handling ·
+      Hashing concepts
     </p>
-  </div>
+  </section>
 
-  <h2>04. Investigation Methodology</h2>
-  <div class="panel">
-    <ol>
-      <li>Import security CSV datasets into MySQL.</li>
-      <li>Review records from each security log source.</li>
-      <li>Query suspicious connection and authentication events.</li>
-      <li>Correlate timestamps across multiple log sources.</li>
-      <li>Document findings and investigation limitations.</li>
-    </ol>
-  </div>
+  <section id="network">
+    <span class="number">MODULE 03</span>
+    <h2>Network Log Analysis</h2>
+    <p class="muted">
+      Reviewing firewall, router and network traffic records as part
+      of the integrated security investigation.
+    </p>
 
-  <h2>05. Project Status</h2>
-  <p class="muted">
-    Academic project documentation in progress.
-    SQL queries, screenshots and verified evidence will be added
-    as they are reconstructed and validated.
-  </p>
+    <div class="grid">
+      <div class="card">
+        <h3>Firewall Log Review</h3>
+        <p>
+          Examined a reported external connection involving
+          <code>142.250.74.206</code> on 13 August 2024.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Router Log Review</h3>
+        <p>
+          Reviewed repeated failed login attempts and a subsequent
+          successful connection event on an EdgeRouter-8-Port device.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Network Traffic Review</h3>
+        <p>
+          Reviewed a recorded transmission volume of
+          <code>37,688,064,000 bytes</code> associated with
+          <code>142.250.74.206</code>.
+        </p>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>Analysis limitation:</strong>
+      The original traffic direction, destination, protocol and
+      event context must be checked before drawing conclusions
+      about the purpose of the connection or possible data transfer.
+    </div>
+  </section>
+
+  <section id="methodology">
+    <h2>Investigation Methodology</h2>
+    <div class="panel">
+      <ol>
+        <li>Identify the available datasets and log sources.</li>
+        <li>Import and organise records for review.</li>
+        <li>Use SQL queries to retrieve relevant information.</li>
+        <li>Compare event timestamps across different log sources.</li>
+        <li>Record observations and identify evidence gaps.</li>
+        <li>Prepare a preliminary timeline and investigation summary.</li>
+      </ol>
+    </div>
+
+    <h3>Learning Outcomes</h3>
+    <ul>
+      <li>Practised basic MySQL database operations.</li>
+      <li>Worked with multiple categories of security logs.</li>
+      <li>Reviewed authentication and connection events.</li>
+      <li>Organised observations into a chronological timeline.</li>
+      <li>Recognised the importance of validating evidence before making conclusions.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Project Status</h2>
+    <div class="panel">
+      <span class="tag">ACADEMIC PROJECT</span>
+      <p>
+        This portfolio page documents practical learning activities.
+        Detailed SQL scripts, original log extracts and supporting
+        evidence can be added as they are verified and prepared.
+      </p>
+    </div>
+    <a class="back" href="../index.html">← Back to Portfolio</a>
+  </section>
+
 </main>
-<footer>Khoi Nguyen · Cybersecurity Portfolio · Academic Project</footer>
+
+<footer>
+  <div class="container">
+    Cybersecurity Investigation · Academic Practical Project
+  </div>
+</footer>
+
 </body>
 </html>
