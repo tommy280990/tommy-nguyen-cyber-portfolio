@@ -3,51 +3,53 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hospital Bed Management Dashboard</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f7fc;color:#243247}
-header{background:#fff;padding:22px 5%;border-bottom:1px solid #e1e9f2}
+body{margin:0;background:#f3f7fc;color:#243247;font-family:Arial,sans-serif}
+header{background:white;padding:23px 5%;border-bottom:1px solid #dce6f0}
 header h1{margin:0;color:#174a78;font-size:25px}
-header p{margin:7px 0 0;color:#718096}
-main{max-width:1200px;margin:30px auto;padding:0 20px}
-.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.heading h2{color:#174a78}
-.demo{background:#e8f2ff;color:#1760a5;padding:9px 13px;border-radius:8px;font-size:12px;font-weight:bold}
+header p{color:#718096;margin:7px 0 0}
+main{max-width:1250px;margin:30px auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h2,h3{color:#174a78}
+.demo{background:#e7f2ff;color:#1760a5;padding:9px 13px;border-radius:8px;font-size:12px;font-weight:bold}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:22px 0}
-.stat{background:white;padding:20px;border-radius:12px;border:1px solid #e3ebf4}
+.stat,.panel{background:white;border:1px solid #e3ebf4;border-radius:13px}
+.stat{padding:20px}
 .stat small{color:#718096}
-.stat h2{font-size:30px;margin:9px 0 0;color:#174a78}
-.panel{background:white;padding:24px;border:1px solid #e3ebf4;border-radius:14px;margin-bottom:22px}
-.panel h3{margin-top:0;color:#174a78}
-.legend{display:flex;gap:18px;flex-wrap:wrap;margin:15px 0 22px;font-size:13px}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
-.available{background:#d9f5e6;border-color:#80cda2;color:#176b40}
-.occupied{background:#e0efff;border-color:#83b6e8;color:#15558f}
-.maintenance{background:#fff0d7;border-color:#e9bd6b;color:#8b5b0c}
+.stat h2{font-size:30px;margin:9px 0 0}
+.panel{padding:24px;margin-bottom:22px}
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0 22px}
+input,select{padding:11px 13px;border:1px solid #ccd9e7;border-radius:8px;background:white;color:#243247;min-width:180px}
 .beds{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.bed{position:relative;min-height:125px;border:1px solid;border-radius:12px;padding:15px;cursor:pointer;text-align:left;font-size:14px;transition:.2s}
+.bed{min-height:120px;border:1px solid;border-radius:12px;padding:15px;cursor:pointer;text-align:left;font-size:14px;transition:.2s}
 .bed:hover,.bed:focus{transform:translateY(-3px);box-shadow:0 5px 15px #183b5b20;outline:2px solid #3988ca}
 .bed strong{display:block;font-size:18px;margin-bottom:10px}
 .bed small{display:block;margin-top:7px}
-.bed .icon{font-size:22px;float:right}
-.note{font-size:12px;color:#718096;margin-top:18px}
+.available{background:#d9f5e6;border-color:#80cda2;color:#176b40}
+.occupied{background:#e0efff;border-color:#83b6e8;color:#15558f}
+.maintenance{background:#fff0d7;border-color:#e9bd6b;color:#8b5b0c}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin:15px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;padding:13px;border-bottom:1px solid #e7edf4}
-th{color:#60758d;background:#f7faff}
+th{background:#f7faff;color:#60758d}
+.note{font-size:12px;color:#718096;margin-top:16px}
 .modal-bg{display:none;position:fixed;inset:0;background:#10243b88;z-index:10;align-items:center;justify-content:center;padding:18px}
 .modal-bg.show{display:flex}
-.modal{background:white;width:100%;max-width:520px;border-radius:16px;padding:25px;box-shadow:0 15px 50px #10243b40;max-height:90vh;overflow:auto}
+.modal{background:white;width:100%;max-width:590px;border-radius:16px;padding:25px;max-height:90vh;overflow:auto}
 .modal-head{display:flex;justify-content:space-between;align-items:center}
-.modal-head h2{color:#174a78;margin:0}
+.modal-head h2{margin:0}
 .close{border:0;background:#edf3f9;border-radius:8px;padding:9px 13px;cursor:pointer;font-size:18px}
 .details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
 .detail{background:#f4f8fc;padding:13px;border-radius:9px}
 .detail small{display:block;color:#718096;margin-bottom:6px}
 .detail strong{font-size:14px}
+.badge{display:inline-block;padding:5px 9px;background:#e0efff;color:#15558f;border-radius:6px;font-size:12px}
 .history{border-left:3px solid #8ab8e3;padding-left:15px;margin:15px 0}
-.history p{margin:7px 0 15px;font-size:14px}
+.history p{margin:7px 0 16px;font-size:14px}
 @media(max-width:750px){.stats{grid-template-columns:repeat(2,1fr)}.beds{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:430px){.beds{grid-template-columns:1fr}.details{grid-template-columns:1fr 1fr}}
 </style>
@@ -58,37 +60,41 @@ th{color:#60758d;background:#f7faff}
 <p>Ward Operations Dashboard · Academic System Design Prototype</p>
 </header>
 <main>
-<div class="heading">
-<h2>Ward Bed Overview</h2>
+<div class="top">
+<h2>Hospital Bed Overview</h2>
 <span class="demo">DEMO DATA · NOT A LIVE HOSPITAL SYSTEM</span>
 </div>
 
 <section class="stats">
-<div class="stat"><small>Total Beds</small><h2>12</h2></div>
-<div class="stat"><small>Occupied</small><h2>7</h2></div>
-<div class="stat"><small>Available</small><h2>4</h2></div>
-<div class="stat"><small>Maintenance</small><h2>1</h2></div>
+<div class="stat"><small>Total Beds</small><h2 id="total">12</h2></div>
+<div class="stat"><small>Occupied</small><h2 id="occupied">7</h2></div>
+<div class="stat"><small>Available</small><h2 id="available">4</h2></div>
+<div class="stat"><small>Maintenance</small><h2 id="maintenance">1</h2></div>
 </section>
 
 <section class="panel">
-<h3>Ward A – Bed Layout</h3>
+<h3>Ward Bed Layout</h3>
 <div class="legend">
 <span><i class="dot" style="background:#42a875"></i>Available</span>
 <span><i class="dot" style="background:#4289cb"></i>Occupied</span>
 <span><i class="dot" style="background:#d99a32"></i>Under Maintenance</span>
 </div>
+<div class="filters">
+<select id="wardFilter">
+<option value="all">All Wards</option>
+<option value="Ward A">Ward A</option>
+<option value="Ward B">Ward B</option>
+</select>
+<select id="statusFilter">
+<option value="all">All Bed Statuses</option>
+<option value="occupied">Occupied</option>
+<option value="available">Available</option>
+<option value="maintenance">Under Maintenance</option>
+</select>
+<input id="search" placeholder="Search patient or Patient ID">
+</div>
 <div class="beds" id="beds"></div>
-<p class="note">Hover over or select an occupied bed to view the patient information popup. On touch devices, tap a bed.</p>
-</section>
-
-<section class="panel">
-<h3>Bed Allocation Rules</h3>
-<ul>
-<li>Occupied beds remain assigned during temporary diagnostic procedures.</li>
-<li>Available beds are allocated according to FIFO queue order, subject to clinical priority.</li>
-<li>Previous bed ownership does not provide automatic readmission priority.</li>
-<li>Patient transfers are recorded for historical tracking.</li>
-</ul>
+<p class="note">Select or hover over an occupied bed to view the patient information popup. Touchscreen users can tap a bed.</p>
 </section>
 
 <section class="panel">
@@ -96,11 +102,21 @@ th{color:#60758d;background:#f7faff}
 <table>
 <thead><tr><th>Patient</th><th>From</th><th>To</th><th>Date</th></tr></thead>
 <tbody>
-<tr><td>Alex Morgan</td><td>Ward B / B-04</td><td>Ward A / A-02</td><td>10 Dec 2026</td></tr>
-<tr><td>Emily Carter</td><td>Ward C / C-01</td><td>Ward A / A-05</td><td>11 Dec 2026</td></tr>
-<tr><td>Daniel Lee</td><td>Ward A / A-08</td><td>Ward B / B-03</td><td>12 Dec 2026</td></tr>
+<tr><td>Alex Morgan</td><td>Ward B / B-04</td><td>Ward A / A-01</td><td>10 Dec 2026</td></tr>
+<tr><td>Emily Carter</td><td>Ward C / C-01</td><td>Ward A / A-02</td><td>11 Dec 2026</td></tr>
+<tr><td>Daniel Lee</td><td>Ward A / A-08</td><td>Ward A / A-04</td><td>12 Dec 2026</td></tr>
 </tbody>
 </table>
+</section>
+
+<section class="panel">
+<h3>Allocation Business Rules</h3>
+<ul>
+<li>Bed allocation follows FIFO order, subject to clinical priority.</li>
+<li>Previous bed ownership does not provide automatic readmission priority.</li>
+<li>Temporary diagnostic absence does not release an occupied bed.</li>
+<li>Transfers preserve previous and current location information.</li>
+</ul>
 </section>
 </main>
 
@@ -115,73 +131,89 @@ th{color:#60758d;background:#f7faff}
 </div>
 
 <script>
+const today=new Date();
 const patients={
-1:{id:"P-1001",name:"Alex Morgan",admission:"08 Dec 2026",days:5,ward:"Ward A",bed:"A-01",previous:"Ward B / B-04",transfer:"10 Dec 2026",reason:"Diagnostic imaging – temporarily away"},
-2:{id:"P-1002",name:"Emily Carter",admission:"09 Dec 2026",days:4,ward:"Ward A",bed:"A-02",previous:"Ward C / C-01",transfer:"11 Dec 2026",reason:"Patient currently in ward"},
-4:{id:"P-1004",name:"Daniel Lee",admission:"10 Dec 2026",days:3,ward:"Ward A",bed:"A-04",previous:"Ward A / A-08",transfer:"12 Dec 2026",reason:"Patient currently in ward"},
-5:{id:"P-1005",name:"Sophia Brown",admission:"11 Dec 2026",days:2,ward:"Ward A",bed:"A-05",previous:"No previous transfer",transfer:"N/A",reason:"Patient currently in ward"},
-7:{id:"P-1007",name:"Noah Wilson",admission:"11 Dec 2026",days:2,ward:"Ward A",bed:"A-07",previous:"No previous transfer",transfer:"N/A",reason:"Patient currently in ward"},
-9:{id:"P-1009",name:"Olivia Taylor",admission:"12 Dec 2026",days:1,ward:"Ward A",bed:"A-09",previous:"No previous transfer",transfer:"N/A",reason:"Patient currently in ward"},
-11:{id:"P-1011",name:"Liam Harris",admission:"12 Dec 2026",days:1,ward:"Ward A",bed:"A-11",previous:"No previous transfer",transfer:"N/A",reason:"Patient currently in ward"}
+1:{id:"P-1001",name:"Alex Morgan",admission:"2026-12-08",ward:"Ward A",bed:"A-01",previous:"Ward B / B-04",absence:"Temporarily away – CT scan",history:[["10 Dec 2026","Transferred from Ward B / B-04","Ward A / A-01"],["08 Dec 2026","Initial admission","Ward B / B-04"]]},
+2:{id:"P-1002",name:"Emily Carter",admission:"2026-12-09",ward:"Ward A",bed:"A-02",previous:"Ward C / C-01",absence:"In ward",history:[["11 Dec 2026","Transferred from Ward C / C-01","Ward A / A-02"],["09 Dec 2026","Initial admission","Ward C / C-01"]]},
+4:{id:"P-1004",name:"Daniel Lee",admission:"2026-12-10",ward:"Ward A",bed:"A-04",previous:"Ward A / A-08",absence:"In ward",history:[["12 Dec 2026","Transferred from Ward A / A-08","Ward A / A-04"],["10 Dec 2026","Initial admission","Ward A / A-08"]]},
+5:{id:"P-1005",name:"Sophia Brown",admission:"2026-12-11",ward:"Ward A",bed:"A-05",previous:"None",absence:"In ward",history:[["11 Dec 2026","Initial admission","Ward A / A-05"]]},
+7:{id:"P-1007",name:"Noah Wilson",admission:"2026-12-11",ward:"Ward A",bed:"A-07",previous:"None",absence:"In ward",history:[["11 Dec 2026","Initial admission","Ward A / A-07"]]},
+9:{id:"P-1009",name:"Olivia Taylor",admission:"2026-12-12",ward:"Ward A",bed:"A-09",previous:"None",absence:"In ward",history:[["12 Dec 2026","Initial admission","Ward A / A-09"]]},
+11:{id:"P-1011",name:"Liam Harris",admission:"2026-12-12",ward:"Ward A",bed:"A-11",previous:"None",absence:"In ward",history:[["12 Dec 2026","Initial admission","Ward A / A-11"]]}
 };
 
-const statuses={
-1:"occupied",2:"occupied",3:"available",4:"occupied",
-5:"occupied",6:"available",7:"occupied",8:"maintenance",
-9:"occupied",10:"available",11:"occupied",12:"available"
-};
-
-const beds=document.getElementById("beds");
-
+const bedsData=[];
 for(let i=1;i<=12;i++){
-const status=statuses[i];
-const names={occupied:"Occupied",available:"Available",maintenance:"Under Maintenance"};
-const button=document.createElement("button");
-button.type="button";
-button.className="bed "+status;
-button.innerHTML=`<span class="icon">${status==="occupied"?"🛏️":status==="available"?"＋":"🔧"}</span><strong>Bed A-${String(i).padStart(2,"0")}</strong>${names[status]}<small>${status==="occupied"?"Patient admitted":status==="available"?"Ready for allocation":"Not available"}</small>`;
-if(status==="occupied"){
-button.addEventListener("mouseenter",()=>showPatient(i));
-button.addEventListener("focus",()=>showPatient(i));
-button.addEventListener("click",()=>showPatient(i));
-}else{
-button.addEventListener("click",()=>showStatus(i,status));
+bedsData.push({number:i,ward:"Ward A",status:({1:"occupied",2:"occupied",3:"available",4:"occupied",5:"occupied",6:"available",7:"occupied",8:"maintenance",9:"occupied",10:"available",11:"occupied",12:"available"})[i]});
 }
-beds.appendChild(button);
+
+function lengthOfStay(date){
+const start=new Date(date+"T00:00:00");
+return Math.max(1,Math.floor((new Date(today.getFullYear(),today.getMonth(),today.getDate())-start)/86400000)+1);
+}
+
+function render(){
+const ward=document.getElementById("wardFilter").value;
+const status=document.getElementById("statusFilter").value;
+const search=document.getElementById("search").value.toLowerCase();
+const list=bedsData.filter(b=>{
+const p=patients[b.number];
+return (ward==="all"||b.ward===ward)&&(status==="all"||b.status===status)&&(!search||(p&&(p.name.toLowerCase().includes(search)||p.id.toLowerCase().includes(search))));
+});
+document.getElementById("beds").innerHTML="";
+list.forEach(b=>{
+const p=patients[b.number];
+const names={occupied:"Occupied",available:"Available",maintenance:"Under Maintenance"};
+const btn=document.createElement("button");
+btn.className="bed "+b.status;
+btn.type="button";
+btn.innerHTML=`<strong>🛏️ Bed ${b.ward==="Ward A"?"A":"B"}-${String(b.number).padStart(2,"0")}</strong>${names[b.status]}<small>${p?p.name:b.status==="available"?"Ready for allocation":"Not available"}</small>`;
+if(p){
+btn.addEventListener("mouseenter",()=>showPatient(b.number));
+btn.addEventListener("focus",()=>showPatient(b.number));
+btn.addEventListener("click",()=>showPatient(b.number));
+}else btn.addEventListener("click",()=>showStatus(b));
+document.getElementById("beds").appendChild(btn);
+});
+if(!list.length)document.getElementById("beds").innerHTML="<p>No matching beds found.</p>";
 }
 
 function showPatient(number){
 const p=patients[number];
 if(!p)return;
 document.getElementById("modalTitle").textContent="Patient & Bed Details";
+const history=p.history.map(h=>`<p><strong>${h[0]}</strong><br>${h[1]}<br><span class="badge">${h[2]}</span></p>`).join("");
 document.getElementById("modalContent").innerHTML=`
 <div class="details">
 <div class="detail"><small>Patient Name</small><strong>${p.name}</strong></div>
 <div class="detail"><small>Patient ID</small><strong>${p.id}</strong></div>
-<div class="detail"><small>Current Location</small><strong>${p.ward} / ${p.bed}</strong></div>
 <div class="detail"><small>Admission Date</small><strong>${p.admission}</strong></div>
-<div class="detail"><small>Length of Stay</small><strong>${p.days} days</strong></div>
+<div class="detail"><small>Length of Stay</small><strong>${lengthOfStay(p.admission)} days</strong></div>
+<div class="detail"><small>Current Ward</small><strong>${p.ward}</strong></div>
+<div class="detail"><small>Current Bed</small><strong>${p.bed}</strong></div>
+<div class="detail"><small>Previous Location</small><strong>${p.previous}</strong></div>
 <div class="detail"><small>Bed Status</small><strong>Occupied</strong></div>
 </div>
+<h3>Patient Location</h3>
+<p>${p.absence}</p>
+<p class="note">The bed remains Occupied while the admitted patient is temporarily away for diagnostic procedures.</p>
 <h3>Transfer History</h3>
-<div class="history">
-<p><strong>Previous Location:</strong><br>${p.previous}</p>
-<p><strong>Latest Transfer:</strong><br>${p.transfer}</p>
-<p><strong>Current Information:</strong><br>${p.reason}</p>
-</div>
-<p class="note">Simulated patient record for portfolio demonstration only.</p>`;
+<div class="history">${history}</div>
+<p class="note">Simulated patient record for academic portfolio demonstration only.</p>`;
 openModal();
 }
 
-function showStatus(number,status){
-document.getElementById("modalTitle").textContent=`Bed A-${String(number).padStart(2,"0")}`;
-document.getElementById("modalContent").innerHTML=`<p><strong>Status:</strong> ${status==="available"?"Available – ready for allocation":"Under Maintenance – unavailable for allocation"}</p><p class="note">No patient is currently assigned to this bed in the demo.</p>`;
+function showStatus(b){
+document.getElementById("modalTitle").textContent=`Bed A-${String(b.number).padStart(2,"0")}`;
+document.getElementById("modalContent").innerHTML=`<p><strong>Status:</strong> ${b.status==="available"?"Available – ready for allocation":"Under Maintenance – unavailable for allocation"}</p><p class="note">No patient is currently assigned to this bed in the demo.</p>`;
 openModal();
 }
 function openModal(){document.getElementById("modal").classList.add("show")}
 function closeModal(){document.getElementById("modal").classList.remove("show")}
+["wardFilter","statusFilter","search"].forEach(id=>document.getElementById(id).addEventListener(id==="search"?"input":"change",render));
 document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+render();
 </script>
 </body>
 </html>
