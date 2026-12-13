@@ -1,30 +1,71 @@
-Hi, I'm Tommy Nguyen 👋
-Aspiring Cybersecurity Analyst | Computer Science Graduate
+# Hi, I'm Tommy Nguyen 👋
+
+### Aspiring Cybersecurity Analyst | Computer Science Graduate
 
 Welcome to my cybersecurity portfolio!
 
-I am a Computer Science graduate with a background in Business Analysis and Software Testing, currently building my career in Cybersecurity.
+I'm a Computer Science graduate with previous experience in Business Analysis and Software Testing. I'm currently completing a Certificate IV in Cyber Security at Comtech Training and developing practical skills in cybersecurity analysis, network security and incident investigation.
 
-My technical interests include:
+## 🎯 Career Focus
 
-Cybersecurity and Security Operations
-Security Log Analysis and Incident Investigation
-Network Traffic Analysis
-Database Security and SQL
-Vulnerability Assessment Fundamentals
-Technical Skills
-Security Tools: Wireshark, Kali Linux, Oracle VirtualBox
-Databases: MySQL, Microsoft SQL Server, Oracle
-Programming: Python, C#, Java, C++
-Data Analysis: Power BI, Tableau, Excel
-System Design: Microsoft Visio
-Featured Projects
-Cybersecurity Data Analysis & Ransomware Investigation
-Hospital Bed Management System – Business Analysis & System Design
-Network Traffic Analysis Lab
-Education
-Certificate IV in Cyber Security – Comtech Training (2026)
-Bachelor of Computer Science (Honours) – University of Greenwich
-Career Objective
+I'm seeking an entry-level opportunity in:
 
-Seeking an entry-level opportunity in Cybersecurity or Security Operations where I can apply my analytical, technical and problem-solving skills while continuing to develop my cybersecurity expertise.
+- Cybersecurity Analyst
+- Security Operations Centre (SOC) Analyst
+- Cybersecurity Risk Analyst
+
+## 🛠️ Technical Skills & Tools
+
+| Category | Technologies |
+|---|---|
+| Security & Networking | Wireshark, Kali Linux, VirtualBox |
+| Databases | MySQL, Microsoft SQL Server, Oracle |
+| Programming | Python, C#, Java, C++ |
+| Data Analysis | Excel, Power BI, Tableau |
+| System Design | Microsoft Visio |
+
+*Skills reflect academic exposure and practical learning; proficiency varies by technology.*
+
+## 📂 Featured Projects
+
+### 1. Cybersecurity Data Analysis & Ransomware Investigation
+Academic practical assignment using MySQL and cybersecurity log datasets.
+
+- Database creation and SQL queries.
+- Analysis of antivirus, firewall, router, network traffic and file server logs.
+- Preliminary incident timeline development.
+- Technical investigation reporting.
+
+[View Project](./01-ransomware-investigation/)
+
+### 2. Hospital Bed Management System
+Business Analysis & System Design academic project.
+
+- Requirements analysis.
+- Hospital admission and discharge workflows.
+- Bed allocation and transfer processes.
+- System workflow design using Microsoft Visio.
+
+### 3. Network Traffic Analysis
+Developing practical knowledge of network traffic monitoring and analysis.
+
+## 🎓 Education
+
+- **Certificate IV in Cyber Security** – Comtech Training (2026)
+- **Bachelor of Computer Science (Honours)** – University of Greenwich
+
+## 💼 Previous Experience
+
+- Business Analysis
+- Software Testing
+- Requirements Gathering
+- Workflow Analysis
+- Technical Documentation
+
+## 🚀 Career Objective
+
+To begin a career in Cybersecurity or Security Operations, applying my analytical, technical and problem-solving background while continuing to develop practical security investigation skills.
+
+---
+
+Thank you for visiting my portfolio!
