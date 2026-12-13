@@ -57,3 +57,75 @@ The system design aims to prevent duplicate bed allocation and provide clearer v
 ### Project Status
 
 Academic project – Business analysis and system design.
+
+
+## Business Requirements
+
+### 1. Functional Requirements
+
+**FR-01 – Bed Availability**
+
+The system must display the current status of each hospital bed, including Available, Occupied and Under Maintenance.
+
+**FR-02 – Patient Admission**
+
+The system must allow authorised staff to register patient admissions and allocate a suitable available bed.
+
+**FR-03 – FIFO Waiting Queue**
+
+When multiple patients are waiting for an available bed, the system must follow a First In, First Out (FIFO) allocation process, subject to clinically required priority exceptions.
+
+**FR-04 – Previous Bed Allocation**
+
+A readmitted patient may be assigned their previous bed only if it remains available and their position in the allocation queue permits it. Previous occupancy does not provide automatic priority.
+
+**FR-05 – Temporary Diagnostic Absence**
+
+When an admitted patient temporarily leaves their bed for an ultrasound, CT scan, X-ray or other diagnostic procedure, the bed must remain Occupied because it is still assigned to that patient.
+
+**FR-06 – Patient Discharge**
+
+When a patient is formally discharged, the system must update the bed status to Available, subject to any required cleaning or maintenance process.
+
+**FR-07 – No Available Bed**
+
+If the target ward has no suitable available beds, the system should support an alternative placement workflow, such as another clinically suitable ward or an approved waiting area, according to hospital policy.
+
+**FR-08 – Patient Transfer**
+
+The system must record patient transfers between wards and beds, including the previous location, new location and transfer date/time.
+
+**FR-09 – Bed Information Popup**
+
+Authorised staff should be able to view patient and bed information through a popup when selecting or hovering over a bed.
+
+**FR-10 – Length of Stay**
+
+The system should display the patient's length of stay based on their admission date and current date or discharge date.
+
+**FR-11 – Transfer History**
+
+The system should display relevant transfer history, including the ward and bed the patient transferred from and their current location.
+
+### 2. Non-Functional Requirements
+
+- **Security:** Patient information must only be accessible to authorised staff.
+- **Privacy:** Patient data must be handled in accordance with applicable privacy requirements.
+- **Usability:** The bed management interface should be clear and easy for hospital staff to use.
+- **Accuracy:** Bed availability and patient allocation information must be kept accurate and up to date.
+- **Performance:** Bed status and patient information should be retrieved without unnecessary delays.
+- **Auditability:** Important admission, discharge, allocation and transfer activities should be traceable.
+
+### 3. Business Rules
+
+1. A bed assigned to an admitted patient remains Occupied even when the patient is temporarily away for diagnostic procedures.
+2. A bed becomes Available only after the patient has been formally discharged and the bed is ready for allocation.
+3. Waiting patients are allocated beds in FIFO order, subject to clinically necessary priority exceptions.
+4. A returning patient does not automatically receive priority for their previous bed.
+5. A previous bed can be allocated to a returning patient only if it is still available and the allocation queue permits it.
+6. If the previous bed is no longer available, another suitable bed must be considered.
+7. Patient transfers must be recorded so that previous and current ward locations can be reviewed.
+8. Patient information must only be displayed to authorised users.
+
+*Note: These requirements and rules represent the proposed design of an academic group project, not a deployed hospital system.*
+
