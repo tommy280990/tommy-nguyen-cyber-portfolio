@@ -587,7 +587,7 @@
       constraints to support basic record integrity.
     </p>
     <pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#071522;padding:16px;border-radius:8px;color:#7dd3fc;">CREATE TABLE `&lt;student_name&gt;_employees_db`.`employee_info` (
-  `employee_ID` INT NOT NULL,
+  `employee_ID`(5) INT NOT NULL,
   `name` CHAR(10) NOT NULL,
   `date_of_birth` DATE NOT NULL,
   `position` CHAR(20) NOT NULL,
