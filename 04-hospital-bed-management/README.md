@@ -268,6 +268,109 @@ flowchart TD
 
 *Note: This is a conceptual workflow. Clinical suitability, emergency prioritisation, cleaning and bed-release procedures must follow hospital policy.*
 
+---
+
+## Database Design – Entity Relationship Diagram (ERD)
+
+The proposed database structure supports patient admissions, bed allocation, ward management, waiting queues and patient transfer history.
+
+```mermaid
+erDiagram
+    PATIENT ||--o{ ADMISSION : has
+    WARD ||--o{ ROOM : contains
+    ROOM ||--o{ BED : contains
+    WARD ||--o{ ADMISSION : receives
+    ADMISSION ||--o{ BED_ALLOCATION : assigned
+    BED ||--o{ BED_ALLOCATION : allocated
+    ADMISSION ||--o{ TRANSFER_HISTORY : records
+    BED ||--o{ TRANSFER_HISTORY : source_bed
+    BED ||--o{ TRANSFER_HISTORY : destination_bed
+    ADMISSION ||--o| WAITING_QUEUE : enters
+
+    PATIENT {
+        int patient_id PK
+        string patient_name
+        date date_of_birth
+        string contact_details
+    }
+
+    ADMISSION {
+        int admission_id PK
+        int patient_id FK
+        int ward_id FK
+        datetime admission_date
+        datetime discharge_date
+        string admission_status
+    }
+
+    WARD {
+        int ward_id PK
+        string ward_name
+        string ward_type
+    }
+
+    ROOM {
+        int room_id PK
+        int ward_id FK
+        string room_number
+    }
+
+    BED {
+        int bed_id PK
+        int room_id FK
+        string bed_number
+        string bed_status
+    }
+
+    BED_ALLOCATION {
+        int allocation_id PK
+        int admission_id FK
+        int bed_id FK
+        datetime allocation_start
+        datetime allocation_end
+    }
+
+    TRANSFER_HISTORY {
+        int transfer_id PK
+        int admission_id FK
+        int from_bed_id FK
+        int to_bed_id FK
+        datetime transfer_datetime
+    }
+
+    WAITING_QUEUE {
+        int queue_id PK
+        int admission_id FK
+        datetime queue_entry_time
+        int queue_position
+        string queue_status
+    }
+```
+
+### Database Design Considerations
+
+- **Patient:** Stores basic patient information.
+- **Admission:** Records each hospital admission and discharge.
+- **Ward:** Stores hospital ward information.
+- **Room:** Organises rooms within each ward.
+- **Bed:** Stores individual bed details and current status.
+- **Bed Allocation:** Maintains bed assignment history.
+- **Transfer History:** Records movement between beds and wards.
+- **Waiting Queue:** Supports FIFO bed allocation.
+
+### Data Integrity Rules
+
+1. Each patient can have multiple admission records over time.
+2. Each bed belongs to one room, and each room belongs to one ward.
+3. A bed must not have overlapping active allocations.
+4. Previous bed allocations must be retained for historical tracking.
+5. Waiting queue position must reflect registration order, subject to approved clinical priority exceptions.
+6. Patient transfers must preserve the previous and destination bed references.
+7. A bed assigned to an admitted patient remains Occupied during temporary diagnostic absence.
+
+*Note: This ERD represents a proposed logical database design for an academic project. It is not a deployed production database.*
+
+
 
 
 
