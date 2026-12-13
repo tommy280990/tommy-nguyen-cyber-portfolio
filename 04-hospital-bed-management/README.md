@@ -175,4 +175,52 @@ flowchart LR
 
 *Note: This is a proposed high-level use case model for an academic group project. User roles and permissions would be confirmed during detailed system design.*
 
+---
+
+## Use Case Diagram
+
+The diagram below illustrates how hospital staff interact with the proposed Hospital Bed Management System.
+
+```mermaid
+flowchart LR
+    Admission["Admission Staff"]
+    Nurse["Ward Staff / Nurses"]
+    Manager["Bed Manager"]
+    Discharge["Discharge Staff"]
+
+    subgraph HMS["Hospital Bed Management System"]
+        UC1(["Register Patient Admission"])
+        UC2(["Allocate Hospital Bed"])
+        UC3(["View Bed Availability"])
+        UC4(["View Patient Information"])
+        UC5(["View Length of Stay"])
+        UC6(["Record Patient Transfer"])
+        UC7(["Manage Waiting Queue"])
+        UC8(["Process Patient Discharge"])
+        UC9(["Update Bed Status"])
+        UC10(["View Transfer History"])
+    end
+
+    Admission --> UC1
+    Admission --> UC2
+    Admission --> UC3
+    Admission --> UC7
+
+    Nurse --> UC3
+    Nurse --> UC4
+    Nurse --> UC5
+    Nurse --> UC6
+    Nurse --> UC10
+
+    Manager --> UC3
+    Manager --> UC7
+    Manager --> UC9
+
+    Discharge --> UC8
+    Discharge --> UC9
+```
+
+*Note: This is a proposed high-level use case model. Staff roles and permissions would be confirmed during detailed system design.*
+
+
 
