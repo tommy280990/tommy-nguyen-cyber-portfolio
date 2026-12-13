@@ -451,6 +451,65 @@ erDiagram
         string queue_status
     }
 
+---
 
+## System Architecture Diagram
+
+The proposed system follows a layered architecture to separate user interaction, business logic, data management and security controls.
+
+### High-Level Architecture
+
+```mermaid
+flowchart TB
+    subgraph PL["1. Presentation Layer"]
+        A["Hospital Staff"]
+        B["Web-Based Bed Management Dashboard"]
+        A --> B
+    end
+
+    subgraph AL["2. Application Layer"]
+        C["Authentication & Access Control"]
+        D["Patient Admission Management"]
+        E["Bed Allocation Engine"]
+        F["Waiting Queue Management"]
+        G["Patient Transfer Management"]
+        H["Discharge Management"]
+
+        C --> D
+        C --> E
+        C --> F
+        C --> G
+        C --> H
+    end
+
+    subgraph DL["3. Data Layer"]
+        I[("Hospital Management Database")]
+        J["Patient & Admission Records"]
+        K["Ward, Room & Bed Records"]
+        L["Bed Allocation Records"]
+        M["Transfer History & Waiting Queue"]
+
+        I --> J
+        I --> K
+        I --> L
+        I --> M
+    end
+
+    subgraph SL["4. Security & Governance"]
+        N["Role-Based Access Control"]
+        O["Audit Logging"]
+        P["Data Privacy & Protection"]
+    end
+
+    B --> C
+    D --> I
+    E --> I
+    F --> I
+    G --> I
+    H --> I
+
+    N -.-> C
+    O -.-> AL
+    P -.-> DL
 
 
